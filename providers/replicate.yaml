@@ -1,0 +1,29 @@
+# Replicate
+# Numeric limits, prices and policy flags appear only with a provider `source` and `verifiedAt`; everything else is learned at runtime from headers, probes and 429s.
+id: replicate
+displayName: Replicate
+baseUrl: https://api.replicate.com/v1
+apiStyle: openai
+auth:
+  type: bearer
+  description: "Authorization: Bearer r8_... (native predictions API; OpenAI-compat limited to some LLMs)"
+freeTier: trial
+limits:
+  note: No verified figures published; the capacity engine learns limits at runtime from response headers, probes and 429s.
+limitScope: key
+protocol:
+  operations:
+    image-generation: replicate-prediction
+quirks:
+  urls:
+    images: "{base}/models/{model-raw}/predictions"
+probe:
+  type: ledger
+  note: none
+policy:
+  trainsOnFreeData: unknown
+  cardRequired: unknown
+  commercialUseAllowedOnFree: unknown
+status: unverified
+signupUrl: https://replicate.com/
+keysUrl: https://replicate.com/account/api-tokens

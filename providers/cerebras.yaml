@@ -1,0 +1,41 @@
+# Cerebras Inference
+# Numeric limits, prices and policy flags appear only with a provider `source` and `verifiedAt`; everything else is learned at runtime from headers, probes and 429s.
+id: cerebras
+displayName: Cerebras Inference
+baseUrl: https://api.cerebras.ai/v1
+apiStyle: openai
+auth:
+  type: bearer
+  description: "Authorization: Bearer"
+freeTier: trial
+limits:
+  trialCreditsUsd: 5
+  note: Free access is a $5 trial credit.
+  source: https://inference-docs.cerebras.ai/support/rate-limits
+  verifiedAt: 2026-12-14
+limitScope: model
+quirks:
+  dropFields:
+    - frequency_penalty
+    - presence_penalty
+    - logit_bias
+probe:
+  # Cerebras reports per-day request and per-minute token windows on completions; a one-token chat reads them.
+  type: chat
+  model: "*8b*"
+  headers:
+    - x-ratelimit-limit-requests-day
+    - x-ratelimit-remaining-requests-day
+    - x-ratelimit-limit-tokens-minute
+    - x-ratelimit-remaining-tokens-minute
+    - x-ratelimit-reset-requests-day
+    - x-ratelimit-reset-tokens-minute
+  note: https://inference-docs.cerebras.ai/support/rate-limits
+policy:
+  trainsOnFreeData: unknown
+  cardRequired: unknown
+  commercialUseAllowedOnFree: unknown
+status: partial
+signupUrl: https://cloud.cerebras.ai/
+keysUrl: https://cloud.cerebras.ai/platform
+notes: Free access is a $5 trial credit (docs). Limits are per organisation and per model; learned from response headers.

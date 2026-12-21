@@ -1,0 +1,32 @@
+# AssemblyAI (STT)
+# Numeric limits, prices and policy flags appear only with a provider `source` and `verifiedAt`; everything else is learned at runtime from headers, probes and 429s.
+id: assemblyai
+displayName: AssemblyAI (STT)
+baseUrl: https://api.assemblyai.com/v2
+apiStyle: assemblyai
+auth:
+  type: header
+  header: Authorization
+  description: "authorization: <key> header (raw key, native; NOT OpenAI-compatible)"
+freeTier: trial
+limits:
+  note: No verified figures published; the capacity engine learns limits at runtime from response headers, probes and 429s.
+limitScope: key
+probe:
+  type: ledger
+  note: none
+policy:
+  trainsOnFreeData: unknown
+  cardRequired: unknown
+  commercialUseAllowedOnFree: unknown
+status: unverified
+signupUrl: https://www.assemblyai.com/dashboard/signup
+keysUrl: https://www.assemblyai.com/dashboard
+notes: "Native REST: upload + transcript job (polled)."
+modelHints:
+  - match: universal-2
+    pricing:
+      unit: second
+      perSecond: 0.0000416667
+    source: https://www.assemblyai.com/pricing
+    verifiedAt: 2026-12-14

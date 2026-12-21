@@ -1,0 +1,24 @@
+services:
+  suprov:
+    build: .
+    image: suprov:local
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8787:8787"
+    volumes:
+      - suprov-data:/data
+    environment:
+      # Reach runtimes on the host (e.g. Ollama) via host.docker.internal; add custom keys with `suprov keys add --base-url`.
+      SUPROV_LOG_LEVEL: info
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+
+volumes:
+  suprov-data:

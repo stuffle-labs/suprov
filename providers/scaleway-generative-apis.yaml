@@ -1,0 +1,29 @@
+# Scaleway Generative APIs
+# Numeric limits, prices and policy flags appear only with a provider `source` and `verifiedAt`; everything else is learned at runtime from headers, probes and 429s.
+id: scaleway-generative-apis
+displayName: Scaleway Generative APIs
+baseUrl: https://api.scaleway.ai/v1
+apiStyle: openai
+auth:
+  type: bearer
+  description: "Authorization: Bearer (IAM secret key)"
+freeTier: trial
+limits:
+  note: No verified figures published; the capacity engine learns limits at runtime from response headers, probes and 429s.
+limitScope: key
+probe:
+  type: headers
+  endpoint: https://api.scaleway.ai/v1/models
+  headers:
+    - x-ratelimit-remaining-requests
+    - x-ratelimit-remaining-tokens
+policy:
+  trainsOnFreeData: false
+  cardRequired: unknown
+  commercialUseAllowedOnFree: unknown
+  source: https://www.scaleway.com/en/docs/generative-apis/reference-content/data-privacy/
+  verifiedAt: 2026-12-14
+status: unverified
+signupUrl: https://console.scaleway.com/register
+keysUrl: https://console.scaleway.com/iam/api-keys
+notes: Scaleway does not use customer data for training.

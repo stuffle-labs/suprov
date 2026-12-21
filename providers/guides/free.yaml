@@ -1,0 +1,289 @@
+# Key-procurement guides: recurring free tiers (daily / weekly / monthly).
+# Schema: packages/core/src/catalogue/key-guides.ts. Text must not contain URLs: links come from the provider
+# file's signupUrl / keysUrl only. Regenerate docs with `node scripts/gen-key-guides.mjs`.
+guides:
+  - id: google-ai-studio
+    goals: [free-chat, images]
+    minutes: 2
+    capacity: 10
+    signup: Sign in with a Google account; no card is needed for the free tier.
+    steps:
+      - Open the keys page and press "Create API key".
+      - Choose an existing Google Cloud project or let it create one (name it e.g. "suprov").
+      - Copy the key (it starts with AIza).
+    leastPrivilege:
+      - The key is project-scoped. Under "API restrictions" in the Cloud console you can restrict it to the Generative Language API only.
+    training: Free-tier prompts may be used to improve Google products outside the EEA, UK and Switzerland. Use a paid tier or no-train routing for private data.
+    card: Not required for the free tier; adding billing moves the project to paid limits.
+    freeTerms: Per-model daily request quotas that reset at midnight Pacific time.
+
+  - id: groq
+    goals: [free-chat, speech]
+    minutes: 2
+    capacity: 9
+    signup: Sign in with Google, GitHub or email.
+    steps:
+      - Open the keys page and press "Create API Key".
+      - Name it (e.g. "suprov") and copy it once (it starts with gsk_).
+    leastPrivilege:
+      - Groq keys have no scopes; create one key per app so you can revoke it alone.
+    training: Groq states it does not train on API data.
+    card: Not required for the free plan.
+    freeTerms: Per-model requests-per-minute and per-day limits, reported in response headers.
+
+  - id: cerebras
+    goals: [free-chat]
+    minutes: 2
+    capacity: 8
+    signup: Sign in with Google, GitHub or email.
+    steps:
+      - Open the platform page and go to "API Keys".
+      - Create a key and copy it (it starts with csk-).
+    leastPrivilege:
+      - No scopes are offered; one key per app.
+    card: Not required.
+
+  - id: sambanova
+    goals: [free-chat]
+    minutes: 2
+    capacity: 7
+    signup: Sign in with Google or email.
+    steps:
+      - Open the APIs page and press "Generate API Key".
+      - Copy the key.
+    freeTerms: Read the free-tier terms shown on the dashboard; record whether commercial use is allowed.
+
+  - id: openrouter
+    goals: [free-chat, cheap-paid]
+    minutes: 3
+    capacity: 8
+    signup: Sign in with Google, GitHub or email.
+    steps:
+      - Open the keys page and press "Create Key".
+      - Leave the credit limit empty for free models, or set a low limit if you add credit.
+      - Copy the key (it starts with sk-or-v1-).
+    leastPrivilege:
+      - Set a credit limit on the key so a leaked key cannot drain paid credit.
+    training: Some free models are served by providers that may log or train on prompts. In Settings → Privacy you can exclude them, which may hide some free models.
+    card: Not required for ":free" models; buying a small credit raises the daily free-request limit.
+
+  - id: cloudflare-workers-ai
+    goals: [free-chat, images, speech]
+    minutes: 5
+    capacity: 8
+    signup: Create a free Cloudflare account (email verification).
+    steps:
+      - Open the API tokens page and press "Create Token".
+      - Pick the "Workers AI" template.
+      - Limit "Account Resources" to the one account you use, create the token and copy it.
+      - Copy your Account ID (see the field below).
+    leastPrivilege:
+      - Use the Workers AI template only. Do not reuse or widen an existing token (for example one used for DNS).
+    fields:
+      - name: accountId
+        where: Dashboard home → the account's "Account ID" in the right sidebar (or Workers AI → "Use REST API").
+    card: Not required for the free daily neuron allowance.
+    freeTerms: A daily neuron allowance shared by every model, reset at midnight UTC.
+
+  - id: mistral-la-plateforme
+    goals: [free-chat]
+    minutes: 4
+    capacity: 7
+    signup: Sign in with Google, Microsoft or email; a phone number may be asked to verify.
+    steps:
+      - Choose the free "Experiment" plan when asked (no card).
+      - Open the API keys page and press "Create new key"; copy it.
+    leastPrivilege:
+      - Set an expiry if you only need the key for a while; keys are workspace-scoped.
+    training: On the free Experiment plan, prompts may be used for training. Check Admin → Privacy for an opt-out.
+
+  - id: nvidia-nim
+    goals: [free-chat]
+    minutes: 3
+    capacity: 6
+    signup: Sign in with an NVIDIA account (email verification).
+    steps:
+      - Open the API keys page and press "Generate API Key".
+      - Copy the key (it starts with nvapi-).
+    freeTerms: Free use is for prototyping and evaluation; read the trial terms before production use.
+
+  - id: zai-zhipu
+    goals: [free-chat]
+    minutes: 3
+    capacity: 6
+    signup: Sign in with Google or email.
+    steps:
+      - Open the API keys list and press "Create a new API key".
+      - Copy the key.
+
+  - id: siliconflow
+    goals: [free-chat, images]
+    minutes: 5
+    capacity: 6
+    signup: Email or Google sign-in; phone verification may be required.
+    steps:
+      - Open the API keys page and press "Create API key".
+      - Copy the key (it starts with sk-).
+
+  - id: modelscope
+    goals: [free-chat]
+    minutes: 8
+    capacity: 6
+    signup: Create a ModelScope account; API-Inference may require binding an Alibaba Cloud account.
+    steps:
+      - Open the access-token page and copy your SDK/API access token.
+
+  - id: ovhcloud-ai-endpoints
+    goals: [free-chat]
+    minutes: 3
+    capacity: 4
+    signup: Anonymous use works with low limits; an OVHcloud account raises them.
+    steps:
+      - Optional. In the AI Endpoints console create an access token and copy it.
+    card: An OVHcloud account may ask for a payment method; skip the key in that case and use anonymous access.
+
+  - id: llm7
+    goals: [free-chat]
+    minutes: 2
+    capacity: 4
+    signup: Optional; anonymous use works.
+    steps:
+      - Optional. Sign in on the dashboard and copy a token to raise the anonymous limits.
+
+  - id: kilo-code-gateway
+    goals: [free-chat]
+    minutes: 3
+    capacity: 4
+    signup: Optional; follow the authentication docs page to the token screen.
+    steps:
+      - Sign in, open the token screen from the authentication docs page, and copy the token.
+
+  - id: pollinations
+    goals: [free-chat, images]
+    minutes: 2
+    capacity: 4
+    signup: Optional; anonymous use works.
+    steps:
+      - Optional. Sign in on the keys page and create a key to raise the anonymous limits.
+
+  - id: inpherio
+    goals: [free-chat]
+    minutes: 3
+    capacity: 3
+    signup: Small, new provider. Use it only if sign-up is plain email or OAuth.
+    steps:
+      - Sign in, create an API key on the free-models page and copy it.
+
+  - id: vaaya
+    goals: [free-chat]
+    minutes: 3
+    capacity: 3
+    signup: Small, new provider. Use it only if sign-up is plain email or OAuth.
+    steps:
+      - Sign in, create an API key on the free-API page and copy it.
+
+  - id: aion-labs
+    goals: [free-chat]
+    minutes: 4
+    capacity: 3
+    steps:
+      - Sign in and create an API key.
+    card: The dashboard may ask for a card even for free use; skip the provider if you do not want to add one.
+
+  - id: zenmux
+    goals: [free-chat, cheap-paid]
+    minutes: 3
+    capacity: 6
+    signup: Sign in with Google, GitHub or email.
+    steps:
+      - Open the Pay As You Go page and create an API key; copy it.
+      - Free models end in "-free"; paid models need prepaid balance.
+    leastPrivilege:
+      - Use a Pay As You Go inference key. A Management key (needed only for the balance API) has wider rights; do not paste it here.
+    card: Not required for "-free" models; prepaid balance for the rest.
+
+  - id: cohere
+    goals: [free-chat]
+    minutes: 2
+    capacity: 5
+    signup: Sign in with Google, GitHub or email.
+    steps:
+      - Open the API keys page; a Trial key is created for you. Copy it.
+    leastPrivilege:
+      - Use the Trial key. A Production key needs billing.
+    freeTerms: Trial keys are rate-limited and not for production or commercial use.
+
+  - id: vercel-ai-gateway
+    goals: [free-chat, cheap-paid]
+    minutes: 4
+    capacity: 5
+    signup: Sign in with GitHub, GitLab, Bitbucket or email.
+    steps:
+      - Open AI Gateway → API Keys in your team and press "Create key".
+      - Copy the key.
+    card: The monthly free credit needs no card; if the dashboard insists on one, skip.
+    freeTerms: A small monthly dollar credit across every model the gateway serves.
+
+  - id: voyage-ai
+    goals: [free-chat]
+    minutes: 2
+    capacity: 5
+    signup: Sign in with Google or email.
+    steps:
+      - Open the API keys page and press "Create new secret key"; copy it.
+    freeTerms: A monthly free token allowance for embedding and rerank models.
+
+  - id: runcrate
+    goals: [free-chat]
+    minutes: 3
+    capacity: 4
+    steps:
+      - Sign in, open "API keys" and create a key; copy it.
+
+  - id: gonka-broker
+    goals: [free-chat]
+    minutes: 3
+    capacity: 4
+    signup: Small, new provider. Use it only if sign-up is plain email or OAuth.
+    steps:
+      - Sign in and create an API key; copy it.
+
+  - id: axforge
+    goals: [free-chat]
+    minutes: 5
+    capacity: 4
+    steps:
+      - Sign in and create an API key; copy it.
+    card: A card is verified (not charged) before free use; decide whether you are comfortable with that.
+
+  - id: ibm-watsonx
+    goals: [free-chat]
+    minutes: 12
+    capacity: 5
+    signup: Create an IBM Cloud account on the Lite plan if offered (no card).
+    steps:
+      - Open the IBM Cloud API keys page and press "Create"; copy the key.
+      - In watsonx.ai create a project (e.g. "suprov") and associate a watsonx.ai Runtime service.
+      - Copy the project id and note the region (fields below).
+    leastPrivilege:
+      - Prefer a service ID's API key with access only to the watsonx.ai Runtime service and the one project, instead of your user key.
+    fields:
+      - name: region
+        where: The region of your watsonx.ai Runtime service, shown in the IBM Cloud resource list.
+      - name: projectId
+        where: watsonx.ai → Projects → your project → Manage → General → Project ID.
+
+  - id: modal
+    goals: [free-chat]
+    minutes: 30
+    capacity: 5
+    signup: Sign in with GitHub or Google. You deploy and host the model yourself.
+    steps:
+      - Deploy an OpenAI-compatible server (e.g. vLLM) as a Modal app.
+      - The key is optional; it is the Bearer secret you configured on your own endpoint.
+    fields:
+      - name: workspace
+        where: Your Modal workspace name, shown in the dashboard's top-left switcher.
+      - name: app
+        where: The name you deployed the app under (the "app" part of its web endpoint host).
+    card: The monthly free compute credit needs no card on the Starter plan.

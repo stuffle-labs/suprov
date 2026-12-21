@@ -1,0 +1,26 @@
+# Voyage AI (embeddings)
+# Numeric limits, prices and policy flags appear only with a provider `source` and `verifiedAt`; everything else is learned at runtime from headers, probes and 429s.
+id: voyage-ai
+displayName: Voyage AI (embeddings)
+baseUrl: https://api.voyageai.com/v1
+apiStyle: openai
+auth:
+  type: bearer
+  description: "Authorization: Bearer (native /embeddings, /rerank; OpenAI-style embeddings shape)"
+freeTier: monthly
+limits:
+  trialTokensPerModel: 200000000
+  note: First 200M tokens free per current general-purpose model (50M for finance/law models).
+  source: https://docs.voyageai.com/docs/pricing
+  verifiedAt: 2026-12-14
+limitScope: key
+probe:
+  type: ledger
+  note: none
+policy:
+  trainsOnFreeData: unknown
+  cardRequired: unknown
+  commercialUseAllowedOnFree: unknown
+status: unverified
+signupUrl: https://dash.voyageai.com/
+keysUrl: https://dash.voyageai.com/api-keys

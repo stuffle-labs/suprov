@@ -1,0 +1,42 @@
+# Modal (serverless GPU; self-deploy vLLM)
+# Numeric limits, prices and policy flags appear only with a provider `source` and `verifiedAt`; everything else is learned at runtime from headers, probes and 429s.
+id: modal
+displayName: Modal (serverless GPU; self-deploy vLLM)
+baseUrl: https://{workspace}--{app}-serve.modal.run/v1
+apiStyle: openai
+auth:
+  type: bearer
+  optional: true
+  extraFields:
+    - name: workspace
+      label: Workspace
+      description: Modal workspace name
+      required: true
+      pattern: ^[a-z0-9-]{1,63}$
+      patternHint: lowercase letters, digits or hyphens
+      example: my-workspace
+    - name: app
+      label: App name
+      description: Deployed app name
+      required: true
+      pattern: ^[a-z0-9-]{1,63}$
+      patternHint: lowercase letters, digits or hyphens
+      example: suprov
+  description: your own deployed endpoint; Modal token for deploy; optional Bearer you define
+freeTier: monthly
+limits:
+  monthlyCreditsUsd: 30
+  note: "Starter plan: $30/month of free compute credits. You host the model."
+  source: https://modal.com/pricing
+  verifiedAt: 2026-12-14
+limitScope: key
+probe:
+  type: ledger
+  note: none (dashboard billing)
+policy:
+  trainsOnFreeData: unknown
+  cardRequired: unknown
+  commercialUseAllowedOnFree: unknown
+status: unverified
+signupUrl: https://modal.com/signup
+keysUrl: https://modal.com/settings/tokens

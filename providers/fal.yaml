@@ -1,0 +1,28 @@
+# fal.ai
+# Numeric limits, prices and policy flags appear only with a provider `source` and `verifiedAt`; everything else is learned at runtime from headers, probes and 429s.
+id: fal
+displayName: fal.ai
+baseUrl: https://queue.fal.run
+apiStyle: fal
+auth:
+  type: header
+  header: Authorization
+  scheme: Key
+  description: "Authorization: Key <FAL_KEY>"
+freeTier: trial
+limits:
+  note: No verified figures published; the capacity engine learns limits at runtime from response headers, probes and 429s.
+limitScope: key
+probe:
+  type: credits-api
+  endpoint: https://api.fal.ai/v1/account/billing?expand=credits
+  parser: fal-billing
+  note: Needs a key with billing:usage:read (READONLY or FULL preset); https://fal.ai/docs/platform-apis/v1/account/billing
+policy:
+  trainsOnFreeData: unknown
+  cardRequired: unknown
+  commercialUseAllowedOnFree: unknown
+status: unverified
+signupUrl: https://fal.ai/
+keysUrl: https://fal.ai/dashboard/keys
+notes: "Queue API: submit, poll status_url, fetch response_url."

@@ -1,0 +1,34 @@
+# Google AI Studio (Gemini API)
+# Numeric limits, prices and policy flags appear only with a provider `source` and `verifiedAt`; everything else is learned at runtime from headers, probes and 429s.
+id: google-ai-studio
+displayName: Google AI Studio (Gemini API)
+baseUrl: https://generativelanguage.googleapis.com/v1beta/openai/
+apiStyle: gemini
+auth:
+  type: bearer
+  notes: Bearer on the /openai/ compatibility endpoint; native API uses x-goog-api-key.
+  description: x-goog-api-key header or ?key= query (native); Authorization Bearer on /openai/ compat endpoint
+freeTier: daily
+limits:
+  note: No verified figures published; the capacity engine learns limits at runtime from response headers, probes and 429s.
+limitScope: model
+resetTimezone: America/Los_Angeles
+probe:
+  type: headers
+  note: none (429 body has quota info); GET https://generativelanguage.googleapis.com/v1beta/models?key=KEY for models-list
+policy:
+  trainsOnFreeData: true
+  cardRequired: unknown
+  commercialUseAllowedOnFree: unknown
+  source: https://ai.google.dev/gemini-api/terms
+  verifiedAt: 2026-12-14
+status: verified
+signupUrl: https://aistudio.google.com/
+keysUrl: https://aistudio.google.com/apikey
+notes: On the unpaid quota Google may use prompts and responses to improve its products. Native API also has embeddings and audio input.
+family:
+  id: google
+  label: Google Gemini
+  surface: AI Studio (Gemini Developer API)
+  summary: "A key from Google AI Studio (Get API key). Free daily quota on most Gemini models; no Google Cloud project to set up. Pick this unless your key was created in a Google Cloud project for Vertex AI."
+  order: 0

@@ -1,0 +1,39 @@
+# OpenRouter (:free models)
+# Numeric limits, prices and policy flags appear only with a provider `source` and `verifiedAt`; everything else is learned at runtime from headers, probes and 429s.
+id: openrouter
+displayName: OpenRouter (:free models)
+baseUrl: https://openrouter.ai/api/v1
+apiStyle: openai
+auth:
+  type: bearer
+  description: "Authorization: Bearer"
+freeTier: daily
+freeModels: hinted
+limits:
+  rpm: 20
+  rpd: 50
+  note: "Free (:free) models: 20 requests/minute and 50 requests/day across all :free models; 1000/day once at least 10 credits were purchased. Failed requests count."
+  source: https://openrouter.ai/docs/api-reference/limits
+  verifiedAt: 2026-12-14
+limitScope: key
+probe:
+  type: credits-api
+  endpoint: https://openrouter.ai/api/v1/key
+  headers:
+    - X-RateLimit-Limit
+    - X-RateLimit-Remaining
+    - X-RateLimit-Reset
+  parser: openrouter-key
+policy:
+  trainsOnFreeData: true
+  cardRequired: unknown
+  commercialUseAllowedOnFree: unknown
+  source: https://openrouter.ai/docs/guides/privacy/logging
+  verifiedAt: 2026-12-14
+status: verified
+signupUrl: https://openrouter.ai/
+keysUrl: https://openrouter.ai/settings/keys
+notes: GET /api/v1/key returns limit, limit_remaining and usage; 402 means out of credits, 429 rate limited.
+modelHints:
+  - match: "*:free"
+    free: true

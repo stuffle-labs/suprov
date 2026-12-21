@@ -1,0 +1,30 @@
+# Gonka Broker
+# Numeric limits, prices and policy flags appear only with a provider `source` and `verifiedAt`; everything else is learned at runtime from headers, probes and 429s.
+id: gonka-broker
+displayName: Gonka Broker
+baseUrl: https://proxy.gonkabroker.com/v1
+apiStyle: openai
+auth:
+  type: bearer
+  description: "Authorization: Bearer"
+freeTier: monthly
+limits:
+  monthlyTokens: 1000000
+  monthlyWindow: calendar
+  note: At least 1M tokens per month; resets monthly, no carry-over.
+  source: https://gonkabroker.com/free-llm-api/
+  verifiedAt: 2026-12-14
+limitScope: key
+probe:
+  type: ledger
+  note: No published balance API.
+policy:
+  trainsOnFreeData: unknown
+  cardRequired: false
+  commercialUseAllowedOnFree: unknown
+  source: https://gonkabroker.com/free-llm-api/
+  verifiedAt: 2026-12-14
+status: partial
+signupUrl: https://gonkabroker.com/free-llm-api/
+keysUrl: https://gonkabroker.com/
+notes: SMS verification with a non-VoIP phone; one grant per number.

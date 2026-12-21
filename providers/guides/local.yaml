@@ -1,0 +1,69 @@
+# Key-procurement guides: local and self-hosted runtimes (no account, no key).
+# Schema: packages/core/src/catalogue/key-guides.ts. No URLs in text (links come from the provider file).
+guides:
+  - id: ollama
+    goals: [local]
+    minutes: 5
+    capacity: 6
+    steps:
+      - Install Ollama and pull a model (ollama pull <model>).
+      - Keep it running; suprov finds it on its default port at start, or press Re-scan.
+    leastPrivilege:
+      - Keep it bound to localhost unless you need LAN access.
+
+  - id: lm-studio
+    goals: [local]
+    minutes: 6
+    capacity: 6
+    steps:
+      - Install LM Studio, download a model and start the local server from the Developer tab.
+      - suprov finds it on its default port.
+
+  - id: llama-cpp-server
+    goals: [local]
+    minutes: 10
+    capacity: 6
+    steps:
+      - Build or install llama.cpp and run llama-server with a GGUF model.
+      - If you passed --api-key, paste that value; otherwise leave the key empty.
+
+  - id: vllm
+    goals: [local]
+    minutes: 15
+    capacity: 6
+    steps:
+      - Run vllm serve <model> on a GPU machine.
+      - If you passed --api-key, paste that value; otherwise leave the key empty.
+
+  - id: localai
+    goals: [local]
+    minutes: 10
+    capacity: 5
+    steps:
+      - Run LocalAI (container or binary) with the models you want.
+      - Paste an API key only if you configured one.
+
+  - id: comfyui
+    goals: [local, images]
+    minutes: 15
+    capacity: 5
+    steps:
+      - Run ComfyUI; suprov finds it on its default port.
+      - For an instance on another machine, set the base URL to it.
+      - Only operator-curated workflow templates run; callers cannot submit their own graphs.
+
+  - id: anthropic-compatible
+    goals: [local]
+    minutes: 10
+    capacity: 4
+    steps:
+      - Run a server that speaks the Anthropic Messages API and set the base URL to it.
+      - The API cannot list models; set the key's models field (or use keys add --models-from).
+
+  - id: openai-video-server
+    goals: [local, video]
+    minutes: 20
+    capacity: 4
+    steps:
+      - Run a video-generation server that speaks the OpenAI videos API and set the base URL to it.
+      - Paste a key only if your server requires one.

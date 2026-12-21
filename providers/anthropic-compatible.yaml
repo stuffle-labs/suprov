@@ -1,0 +1,29 @@
+# Anthropic Messages-compatible server (self-host / gateway)
+# Numeric limits, prices and policy flags appear only with a provider `source` and `verifiedAt`; everything else is learned at runtime from headers, probes and 429s.
+id: anthropic-compatible
+displayName: Anthropic Messages-compatible server (self-host)
+baseUrl: http://localhost:8080/v1
+apiStyle: anthropic
+# Many Messages-compatible servers have no /v1/models; the key's models field lists what to route to.
+discovery: none
+auth:
+  type: header
+  header: x-api-key
+  optional: true
+  staticHeaders:
+    anthropic-version: 2023-06-01
+  description: "Optional x-api-key; set the key's baseUrl to the server (…/v1) and its models field to the model ids (suprov keys add … --models-from <file>)"
+freeTier: self-host
+limits:
+  note: Unlimited; bound by the server you point it at.
+limitScope: key
+probe:
+  type: ledger
+  note: none
+policy:
+  trainsOnFreeData: unknown
+  cardRequired: unknown
+  commercialUseAllowedOnFree: unknown
+status: experimental
+signupUrl: https://docs.anthropic.com/en/api/messages
+notes: Any server speaking POST /v1/messages. Point each key at one server with --base-url; models come from the key's models field.

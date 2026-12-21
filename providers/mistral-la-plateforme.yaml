@@ -1,0 +1,38 @@
+# Mistral La Plateforme
+# Numeric limits, prices and policy flags appear only with a provider `source` and `verifiedAt`; everything else is learned at runtime from headers, probes and 429s.
+id: mistral-la-plateforme
+displayName: Mistral La Plateforme
+baseUrl: https://api.mistral.ai/v1
+apiStyle: openai
+auth:
+  type: bearer
+  description: "Authorization: Bearer"
+freeTier: none
+limits:
+  note: No verified figures published; the capacity engine learns limits at runtime from response headers, probes and 429s.
+limitScope: key
+quirks:
+  dropFields:
+    - user
+    - logit_bias
+    - stream_options
+    - parallel_tool_calls
+  streamUsage: false
+probe:
+  type: headers
+  endpoint: https://api.mistral.ai/v1/models
+  headers:
+    - x-ratelimit-limit-tokens-minute
+    - x-ratelimit-remaining-tokens-minute
+    - x-ratelimit-limit-req-minute
+    - x-ratelimit-remaining-req-minute
+policy:
+  trainsOnFreeData: true
+  cardRequired: unknown
+  commercialUseAllowedOnFree: unknown
+  source: https://help.mistral.ai/en/articles/347617-do-you-use-my-user-data-to-train-your-artificial-intelligence-models
+  verifiedAt: 2026-12-14
+status: partial
+signupUrl: https://console.mistral.ai/
+keysUrl: https://console.mistral.ai/api-keys
+notes: The Free plan includes no API usage (requests return 402 code 2314); a paid plan is required. Free-plan chat data may be used for training (help centre).

@@ -1,0 +1,33 @@
+# Cohere (Trial key)
+# Numeric limits, prices and policy flags appear only with a provider `source` and `verifiedAt`; everything else is learned at runtime from headers, probes and 429s.
+id: cohere
+displayName: Cohere (Trial key)
+baseUrl: https://api.cohere.com/v2
+apiStyle: cohere
+auth:
+  type: bearer
+  description: "Authorization: Bearer (native https://api.cohere.com/v2)"
+freeTier: monthly
+limits:
+  rpm: 20
+  monthlyRequests: 1000
+  note: "Trial key: 20 requests/minute per chat model and 1,000 API calls per month."
+  source: https://docs.cohere.com/docs/rate-limits
+  verifiedAt: 2026-12-14
+limitScope: key
+probe:
+  type: headers
+  endpoint: https://api.cohere.com/v2/models
+  headers:
+    - x-trial-endpoint-call-limit
+    - x-trial-endpoint-call-remaining
+policy:
+  trainsOnFreeData: unknown
+  cardRequired: unknown
+  commercialUseAllowedOnFree: false
+  source: https://docs.cohere.com/docs/rate-limits
+  verifiedAt: 2026-12-14
+status: verified
+signupUrl: https://dashboard.cohere.com/welcome/register
+keysUrl: https://dashboard.cohere.com/api-keys
+notes: Trial keys are free and rate-limited; production use needs a production key.

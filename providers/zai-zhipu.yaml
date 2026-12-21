@@ -1,0 +1,23 @@
+# Z.ai / Zhipu BigModel
+# Numeric limits, prices and policy flags appear only with a provider `source` and `verifiedAt`; everything else is learned at runtime from headers, probes and 429s.
+id: zai-zhipu
+displayName: Z.ai / Zhipu BigModel
+baseUrl: https://api.z.ai/api/paas/v4
+apiStyle: openai
+auth:
+  type: bearer
+  description: "Authorization: Bearer (China: https://open.bigmodel.cn/api/paas/v4)"
+freeTier: daily
+limits:
+  note: No verified figures published; the capacity engine learns limits at runtime from response headers, probes and 429s.
+limitScope: key
+probe:
+  type: ledger
+  note: none
+policy:
+  trainsOnFreeData: unknown
+  cardRequired: unknown
+  commercialUseAllowedOnFree: unknown
+status: verified
+signupUrl: https://z.ai/
+keysUrl: https://z.ai/manage-apikey/apikey-list

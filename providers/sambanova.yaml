@@ -1,0 +1,40 @@
+# SambaNova Cloud
+# Numeric limits, prices and policy flags appear only with a provider `source` and `verifiedAt`; everything else is learned at runtime from headers, probes and 429s.
+id: sambanova
+displayName: SambaNova Cloud
+baseUrl: https://api.sambanova.ai/v1
+apiStyle: openai
+auth:
+  type: bearer
+  description: "Authorization: Bearer"
+freeTier: daily
+limits:
+  rpm: 20
+  rpd: 20
+  tpd: 200000
+  note: Free tier applies when no payment method is linked; per model.
+  source: https://docs.sambanova.ai/docs/en/models/rate-limits
+  verifiedAt: 2026-12-14
+limitScope: model
+quirks:
+  dropFields:
+    - logit_bias
+probe:
+  type: headers
+  endpoint: https://api.sambanova.ai/v1/models
+  headers:
+    - x-ratelimit-limit-requests
+    - x-ratelimit-remaining-requests
+    - x-ratelimit-reset-requests
+    - x-ratelimit-limit-requests-day
+    - x-ratelimit-remaining-requests-day
+policy:
+  trainsOnFreeData: unknown
+  cardRequired: false
+  commercialUseAllowedOnFree: unknown
+  source: https://docs.sambanova.ai/docs/en/models/rate-limits
+  verifiedAt: 2026-12-14
+status: verified
+signupUrl: https://cloud.sambanova.ai/
+keysUrl: https://cloud.sambanova.ai/apis
+notes: All SambaCloud models are Preview (evaluation, may be removed at short notice).

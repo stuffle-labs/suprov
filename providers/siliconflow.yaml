@@ -1,0 +1,25 @@
+# SiliconFlow
+# Numeric limits, prices and policy flags appear only with a provider `source` and `verifiedAt`; everything else is learned at runtime from headers, probes and 429s.
+id: siliconflow
+displayName: SiliconFlow
+baseUrl: https://api.siliconflow.cn/v1
+apiStyle: openai
+auth:
+  type: bearer
+  description: "Authorization: Bearer (intl: https://api.siliconflow.com/v1)"
+freeTier: daily
+limits:
+  note: No verified figures published; the capacity engine learns limits at runtime from response headers, probes and 429s.
+limitScope: key
+probe:
+  type: credits-api
+  endpoint: https://api.siliconflow.cn/v1/user/info
+  parser: siliconflow-user-info
+policy:
+  trainsOnFreeData: unknown
+  cardRequired: unknown
+  commercialUseAllowedOnFree: unknown
+status: partial
+signupUrl: https://cloud.siliconflow.com/
+keysUrl: https://cloud.siliconflow.com/account/ak
+notes: Real-name identity verification is required for free models. GET /v1/user/info reports the balance (docs.siliconflow.com).

@@ -1,0 +1,28 @@
+# DeepInfra
+# Numeric limits, prices and policy flags appear only with a provider `source` and `verifiedAt`; everything else is learned at runtime from headers, probes and 429s.
+id: deepinfra
+displayName: DeepInfra
+baseUrl: https://api.deepinfra.com/v1/openai
+apiStyle: openai
+auth:
+  type: bearer
+  description: "Authorization: Bearer"
+freeTier: trial
+limits:
+  note: No verified figures published; the capacity engine learns limits at runtime from response headers, probes and 429s.
+limitScope: key
+probe:
+  # Not in DeepInfra's public API reference: the dashboard's account endpoint (stripe_balance < 0 = prepaid credit).
+  type: credits-api
+  endpoint: https://api.deepinfra.com/v1/me?checklist=true
+  parser: deepinfra-me
+policy:
+  trainsOnFreeData: false
+  cardRequired: unknown
+  commercialUseAllowedOnFree: unknown
+  source: https://deepinfra.com/docs/data
+  verifiedAt: 2026-12-14
+status: unverified
+signupUrl: https://deepinfra.com/
+keysUrl: https://deepinfra.com/dash/api_keys
+notes: Inference inputs and outputs are not stored or used for training (except some Google/Anthropic models).

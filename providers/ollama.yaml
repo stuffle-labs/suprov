@@ -1,0 +1,28 @@
+# Ollama (local)
+# Numeric limits, prices and policy flags appear only with a provider `source` and `verifiedAt`; everything else is learned at runtime from headers, probes and 429s.
+id: ollama
+displayName: Ollama (local)
+baseUrl: http://localhost:11434/v1
+apiStyle: openai
+auth:
+  type: none
+  description: none (any bearer string accepted)
+freeTier: self-host
+limits:
+  note: Unlimited; hardware bound.
+limitScope: key
+local:
+  defaultPort: 11434
+probe:
+  type: models-list
+  endpoint: http://localhost:11434/v1/models
+policy:
+  trainsOnFreeData: false
+  cardRequired: false
+  commercialUseAllowedOnFree: true
+  source: https://github.com/ollama/ollama/blob/main/LICENSE
+  verifiedAt: 2026-12-14
+status: partial
+signupUrl: https://ollama.com/
+keysUrl: https://ollama.com/settings/keys
+notes: Per-model licences apply. Native API /api/chat is also available.

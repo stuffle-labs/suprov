@@ -1,0 +1,35 @@
+# Vaaya
+# Numeric limits, prices and policy flags appear only with a provider `source` and `verifiedAt`; everything else is learned at runtime from headers, probes and 429s.
+id: vaaya
+displayName: Vaaya
+baseUrl: https://vaaya.ai/api/llm/v1
+apiStyle: openai
+auth:
+  type: bearer
+  description: "Authorization: Bearer"
+freeTier: daily
+freeModels: hinted
+limits:
+  rpm: 30
+  tpd: 200000
+  note: Per account across the free models; resets at midnight IST.
+  source: https://vaaya.ai/free-llm-api
+  verifiedAt: 2026-12-14
+limitScope: key
+probe:
+  type: ledger
+  note: none
+policy:
+  trainsOnFreeData: false
+  cardRequired: false
+  commercialUseAllowedOnFree: unknown
+  source: https://vaaya.ai/free-llm-api
+  verifiedAt: 2026-12-14
+status: verified
+signupUrl: https://vaaya.ai/
+keysUrl: https://vaaya.ai/free-llm-api
+notes: GitHub account required. Prompts are never used for training.
+modelHints:
+  - match: "*:free"
+    free: true
+resetTimezone: Asia/Kolkata

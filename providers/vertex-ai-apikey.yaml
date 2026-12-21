@@ -1,0 +1,66 @@
+# Google Vertex AI with an API key (express mode or a project API key bound to the Vertex AI API)
+# Numeric limits, prices and policy flags appear only with a provider `source` and `verifiedAt`; everything else is learned at runtime from headers, probes and 429s.
+id: vertex-ai-apikey
+displayName: Google Vertex AI (API key)
+baseUrl: https://aiplatform.googleapis.com/v1/projects/{project}/locations/{location}
+apiStyle: vertex-apikey
+auth:
+  type: header
+  header: x-goog-api-key
+  extraFields:
+    - name: project
+      label: GCP project id
+      description: GCP project id the API key belongs to
+      required: true
+      pattern: ^[a-z][a-z0-9-]{4,28}[a-z0-9]$
+      patternHint: "a GCP project id: 6–30 lowercase letters, digits or hyphens"
+      example: my-project-123
+    - name: location
+      label: Location
+      description: Vertex AI location (default global)
+      required: false
+      default: global
+      pattern: ^[a-z0-9-]{2,30}$
+      patternHint: global or a region such as us-central1
+      example: global
+  description: "x-goog-api-key: <key>; chat via the OpenAI-compatible endpoint (projects/{project}/locations/{location}/endpoints/openapi)"
+  notes: Not the Gemini Developer API (AI Studio) — a key that works here may be unfunded there, and the reverse. API keys cannot list publisher models, so the curated hints below are the listing.
+freeTier: trial
+limits:
+  note: No verified figures published; the capacity engine learns limits at runtime from response headers, probes and 429s.
+limitScope: model
+modelHints:
+  - match: gemini-2.5-flash
+    capabilities: { chat: true, tools: true, vision: true, reasoning: true }
+    qualityTier: 2
+  - match: gemini-2.5-flash-lite
+    capabilities: { chat: true, tools: true, vision: true }
+    qualityTier: 1
+  - match: gemini-2.5-pro
+    capabilities: { chat: true, tools: true, vision: true, reasoning: true }
+    qualityTier: 3
+  - match: gemini-3-flash-preview
+    capabilities: { chat: true, tools: true, vision: true, reasoning: true }
+    qualityTier: 2
+  - match: gemini-3.1-pro-preview
+    capabilities: { chat: true, tools: true, vision: true, reasoning: true }
+    qualityTier: 3
+probe:
+  type: headers
+  note: none; quota errors carry google.rpc details
+policy:
+  trainsOnFreeData: false
+  cardRequired: unknown
+  commercialUseAllowedOnFree: unknown
+  source: https://cloud.google.com/vertex-ai/generative-ai/docs/data-governance
+  verifiedAt: 2026-12-19
+status: partial
+signupUrl: https://console.cloud.google.com/expressmode
+keysUrl: https://console.cloud.google.com/apis/credentials
+notes: Models a key cannot call answer 404 and cool down; set the key's models field to narrow the list.
+family:
+  id: google
+  label: Google Gemini
+  surface: Vertex AI (API key)
+  summary: "An API key from a Google Cloud project with the Vertex AI API enabled (express mode or a project key). Needs the project id; location defaults to global. Billing runs through that project; new projects may have trial credit."
+  order: 1

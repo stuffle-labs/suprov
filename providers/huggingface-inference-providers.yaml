@@ -1,0 +1,37 @@
+# Hugging Face Inference Providers
+# Numeric limits, prices and policy flags appear only with a provider `source` and `verifiedAt`; everything else is learned at runtime from headers, probes and 429s.
+id: huggingface-inference-providers
+displayName: Hugging Face Inference Providers
+baseUrl: https://router.huggingface.co/v1
+apiStyle: openai
+auth:
+  type: bearer
+  description: "Authorization: Bearer hf_... (fine-grained token w/ Inference Providers permission)"
+freeTier: none
+limits:
+  paidPlanMonthlyCreditsUsd: 2
+  note: Free accounts include no credits; PRO includes $2/month.
+  source: https://huggingface.co/docs/inference-providers/pricing
+  verifiedAt: 2026-12-14
+limitScope: key
+quirks:
+  urls:
+    images: https://router.huggingface.co/hf-inference/models/{model-raw}
+protocol:
+  operations:
+    image-generation: hf-inference-image
+probe:
+  # No per-key Inference Providers balance is published (only an org usage series); whoami-v2 checks the token
+  # and the plan (PRO credits renew at periodEnd). Spend is tracked by the ledger and 402s.
+  type: credits-api
+  endpoint: https://huggingface.co/api/whoami-v2
+  parser: hf-whoami
+  note: https://huggingface.co/docs/inference-providers/pricing
+policy:
+  trainsOnFreeData: unknown
+  cardRequired: unknown
+  commercialUseAllowedOnFree: unknown
+status: verified
+signupUrl: https://huggingface.co/join
+keysUrl: https://huggingface.co/settings/tokens
+notes: Pass-through provider pricing, no markup. Treat as BYO-credits.

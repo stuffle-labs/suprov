@@ -1,0 +1,32 @@
+# Together AI
+# Numeric limits, prices and policy flags appear only with a provider `source` and `verifiedAt`; everything else is learned at runtime from headers, probes and 429s.
+id: together-ai
+displayName: Together AI
+baseUrl: https://api.together.xyz/v1
+apiStyle: openai
+auth:
+  type: bearer
+  description: "Authorization: Bearer"
+freeTier: none
+limits:
+  note: No verified figures published; the capacity engine learns limits at runtime from response headers, probes and 429s.
+limitScope: key
+probe:
+  type: headers
+  endpoint: https://api.together.xyz/v1/models
+  headers:
+    - x-ratelimit-limit
+    - x-ratelimit-remaining
+    - x-ratelimit-reset
+policy:
+  trainsOnFreeData: false
+  cardRequired: unknown
+  commercialUseAllowedOnFree: unknown
+  source: https://www.together.ai/privacy
+  verifiedAt: 2026-12-14
+status: partial
+signupUrl: https://api.together.ai/
+keysUrl: https://api.together.ai/settings/api-keys
+modelHints:
+  - match: "*-Free"
+    free: true

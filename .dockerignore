@@ -1,0 +1,10 @@
+node_modules
+**/node_modules
+**/dist
+.git
+.test-tmp
+.smoke-home
+*.db
+**/*.tsbuildinfo
+**/.test-tmp
+.export

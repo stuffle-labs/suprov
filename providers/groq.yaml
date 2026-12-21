@@ -1,0 +1,36 @@
+# Groq
+# Numeric limits, prices and policy flags appear only with a provider `source` and `verifiedAt`; everything else is learned at runtime from headers, probes and 429s.
+id: groq
+displayName: Groq
+baseUrl: https://api.groq.com/openai/v1
+apiStyle: openai
+auth:
+  type: bearer
+  description: "Authorization: Bearer"
+freeTier: daily
+limits:
+  note: No verified figures published; the capacity engine learns limits at runtime from response headers, probes and 429s.
+limitScope: model
+probe:
+  # Groq reports x-ratelimit-{limit,remaining,reset}-{requests,tokens} on completions (reset like "2m59.56s"),
+  # not on /models: a one-token chat on the smallest instant model reads them off the request path.
+  type: chat
+  model: "*8b-instant*"
+  headers:
+    - x-ratelimit-limit-requests
+    - x-ratelimit-remaining-requests
+    - x-ratelimit-remaining-tokens
+    - x-ratelimit-reset-requests
+    - x-ratelimit-reset-tokens
+    - retry-after
+  note: https://console.groq.com/docs/rate-limits
+policy:
+  trainsOnFreeData: false
+  cardRequired: unknown
+  commercialUseAllowedOnFree: unknown
+  source: https://console.groq.com/docs/your-data
+  verifiedAt: 2026-12-14
+status: verified
+signupUrl: https://console.groq.com/
+keysUrl: https://console.groq.com/keys
+notes: Groq does not retain customer data for training by default (console.groq.com/docs/your-data).

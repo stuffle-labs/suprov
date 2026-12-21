@@ -1,0 +1,23 @@
+# Alibaba Cloud Model Studio (DashScope / Qwen)
+# Numeric limits, prices and policy flags appear only with a provider `source` and `verifiedAt`; everything else is learned at runtime from headers, probes and 429s.
+id: alibaba-dashscope
+displayName: Alibaba Cloud Model Studio (DashScope / Qwen)
+baseUrl: https://dashscope-intl.aliyuncs.com/compatible-mode/v1
+apiStyle: openai
+auth:
+  type: bearer
+  description: "Authorization: Bearer (China: https://dashscope.aliyuncs.com/compatible-mode/v1)"
+freeTier: trial
+limits:
+  note: No verified figures published; the capacity engine learns limits at runtime from response headers, probes and 429s.
+limitScope: key
+probe:
+  type: ledger
+  note: none public
+policy:
+  trainsOnFreeData: unknown
+  cardRequired: unknown
+  commercialUseAllowedOnFree: unknown
+status: unverified
+signupUrl: https://www.alibabacloud.com/product/modelstudio
+keysUrl: https://modelstudio.console.alibabacloud.com/?tab=playground#/api-key

@@ -1,0 +1,23 @@
+# AI21 Studio
+# Numeric limits, prices and policy flags appear only with a provider `source` and `verifiedAt`; everything else is learned at runtime from headers, probes and 429s.
+id: ai21
+displayName: AI21 Studio
+baseUrl: https://api.ai21.com/studio/v1
+apiStyle: openai
+auth:
+  type: bearer
+  description: "Authorization: Bearer (OpenAI-style chat/completions path under /studio/v1)"
+freeTier: trial
+limits:
+  note: No verified figures published; the capacity engine learns limits at runtime from response headers, probes and 429s.
+limitScope: key
+probe:
+  type: ledger
+  note: none
+policy:
+  trainsOnFreeData: unknown
+  cardRequired: unknown
+  commercialUseAllowedOnFree: unknown
+status: unverified
+signupUrl: https://studio.ai21.com/
+keysUrl: https://studio.ai21.com/account/api-key

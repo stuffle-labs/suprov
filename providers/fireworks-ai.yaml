@@ -1,0 +1,28 @@
+# Fireworks AI
+# Numeric limits, prices and policy flags appear only with a provider `source` and `verifiedAt`; everything else is learned at runtime from headers, probes and 429s.
+id: fireworks-ai
+displayName: Fireworks AI
+baseUrl: https://api.fireworks.ai/inference/v1
+apiStyle: openai
+auth:
+  type: bearer
+  description: "Authorization: Bearer"
+freeTier: trial
+limits:
+  note: No verified figures published; the capacity engine learns limits at runtime from response headers, probes and 429s.
+limitScope: key
+probe:
+  type: headers
+  endpoint: https://api.fireworks.ai/inference/v1/models
+  headers:
+    - x-ratelimit-limit-requests
+    - x-ratelimit-remaining-requests
+policy:
+  trainsOnFreeData: false
+  cardRequired: unknown
+  commercialUseAllowedOnFree: unknown
+  source: https://docs.fireworks.ai/guides/security_compliance/data_handling
+  verifiedAt: 2026-12-14
+status: unverified
+signupUrl: https://fireworks.ai/
+keysUrl: https://app.fireworks.ai/settings/users/api-keys

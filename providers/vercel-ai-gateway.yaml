@@ -1,0 +1,28 @@
+# Vercel AI Gateway
+# Numeric limits, prices and policy flags appear only with a provider `source` and `verifiedAt`; everything else is learned at runtime from headers, probes and 429s.
+id: vercel-ai-gateway
+displayName: Vercel AI Gateway
+baseUrl: https://ai-gateway.vercel.sh/v1
+apiStyle: openai
+auth:
+  type: bearer
+  description: "Authorization: Bearer (AI Gateway key or OIDC token); also Anthropic-compatible endpoint"
+freeTier: monthly
+limits:
+  monthlyCreditsUsd: 5
+  note: $5 of AI Gateway credit per month.
+  source: https://vercel.com/docs/ai-gateway/pricing
+  verifiedAt: 2026-12-14
+limitScope: key
+probe:
+  type: credits-api
+  endpoint: https://ai-gateway.vercel.sh/v1/credits
+  parser: vercel-credits
+policy:
+  trainsOnFreeData: unknown
+  cardRequired: unknown
+  commercialUseAllowedOnFree: unknown
+status: partial
+signupUrl: https://vercel.com/signup
+keysUrl: https://vercel.com/d?to=%2F%5Bteam%5D%2F%7E%2Fai-gateway
+notes: GET /v1/credits reports the team balance and lifetime spend. Zero markup on tokens.

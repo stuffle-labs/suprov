@@ -1,0 +1,28 @@
+# LM Studio (local server)
+# Numeric limits, prices and policy flags appear only with a provider `source` and `verifiedAt`; everything else is learned at runtime from headers, probes and 429s.
+id: lm-studio
+displayName: LM Studio (local server)
+baseUrl: http://localhost:1234/v1
+apiStyle: openai
+auth:
+  type: none
+  description: none
+freeTier: self-host
+limits:
+  note: Unlimited; hardware bound
+limitScope: key
+local:
+  defaultPort: 1234
+probe:
+  type: models-list
+  endpoint: http://localhost:1234/v1/models
+policy:
+  trainsOnFreeData: false
+  cardRequired: false
+  commercialUseAllowedOnFree: true
+  source: https://lmstudio.ai/app-terms
+  verifiedAt: 2026-12-14
+status: partial
+signupUrl: https://lmstudio.ai/
+keysUrl: https://lmstudio.ai/docs/developer
+notes: Licensed for personal and internal business use (app terms).

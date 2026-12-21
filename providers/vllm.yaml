@@ -1,0 +1,29 @@
+# vLLM (self-host)
+# Numeric limits, prices and policy flags appear only with a provider `source` and `verifiedAt`; everything else is learned at runtime from headers, probes and 429s.
+id: vllm
+displayName: vLLM (self-host)
+baseUrl: http://localhost:8000/v1
+apiStyle: openai
+auth:
+  type: bearer
+  optional: true
+  description: optional --api-key => Bearer
+freeTier: self-host
+limits:
+  note: Unlimited; GPU bound
+limitScope: key
+local:
+  defaultPort: 8000
+probe:
+  type: models-list
+  endpoint: http://localhost:8000/v1/models
+policy:
+  trainsOnFreeData: false
+  cardRequired: false
+  commercialUseAllowedOnFree: true
+  source: https://github.com/vllm-project/vllm/blob/main/LICENSE
+  verifiedAt: 2026-12-14
+status: partial
+signupUrl: https://docs.vllm.ai/
+keysUrl: https://docs.vllm.ai/en/latest/serving/openai_compatible_server.html
+notes: Apache-2.0 runtime. /metrics Prometheus endpoint available.

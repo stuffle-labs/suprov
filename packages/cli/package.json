@@ -1,0 +1,38 @@
+{
+  "name": "suprov",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Local AI model provisioning gateway that knows provider capacity before it calls.",
+  "license": "MIT",
+  "bin": {
+    "suprov": "./dist/index.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=22.13"
+  },
+  "keywords": [
+    "llm",
+    "gateway",
+    "openai-compatible",
+    "router",
+    "free-tier",
+    "rate-limit"
+  ],
+  "scripts": {
+    "build": "tsc -b"
+  },
+  "dependencies": {
+    "@clack/prompts": "^0.11.0",
+    "@suprov/core": "0.1.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/stuffle-labs/suprov.git",
+    "directory": "packages/cli"
+  },
+  "homepage": "https://github.com/stuffle-labs/suprov"
+}

@@ -1,0 +1,41 @@
+{
+  "name": "suprov-monorepo",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "suprov": "bin/suprov.mjs"
+  },
+  "workspaces": [
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "build": "tsc -b packages/core packages/cli && npm run build -w @suprov/ui",
+    "typecheck": "tsc -p tsconfig.json --noEmit && npm run typecheck -w @suprov/ui",
+    "test": "vitest run",
+    "check:public": "node scripts/check-public.mjs",
+    "start": "node bin/suprov.mjs start",
+    "suprov": "node bin/suprov.mjs",
+    "token": "node bin/suprov.mjs token",
+    "postinstall": "node bin/postinstall.mjs",
+    "clean": "rm -rf packages/*/dist packages/*/tsconfig.tsbuildinfo",
+    "gen:key-guides": "node scripts/gen-key-guides.mjs",
+    "check:key-guides": "node scripts/gen-key-guides.mjs --check"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.7",
+    "yaml": "^2.9.1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/stuffle-labs/suprov.git"
+  },
+  "homepage": "https://github.com/stuffle-labs/suprov",
+  "bugs": {
+    "url": "https://github.com/stuffle-labs/suprov/issues"
+  }
+}

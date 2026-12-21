@@ -1,0 +1,29 @@
+# LocalAI
+# Numeric limits, prices and policy flags appear only with a provider `source` and `verifiedAt`; everything else is learned at runtime from headers, probes and 429s.
+id: localai
+displayName: LocalAI
+baseUrl: http://localhost:8080/v1
+apiStyle: openai
+auth:
+  type: bearer
+  optional: true
+  description: optional API keys => Bearer
+freeTier: self-host
+limits:
+  note: Unlimited; hardware bound. Supports chat, embeddings, whisper, TTS, images.
+limitScope: key
+local:
+  defaultPort: 8080
+probe:
+  type: models-list
+  endpoint: http://localhost:8080/v1/models
+policy:
+  trainsOnFreeData: false
+  cardRequired: false
+  commercialUseAllowedOnFree: true
+  source: https://github.com/mudler/LocalAI/blob/master/LICENSE
+  verifiedAt: 2026-12-14
+status: partial
+signupUrl: https://localai.io/
+keysUrl: https://localai.io/
+notes: MIT-licensed runtime.

@@ -1,0 +1,49 @@
+# Sarvam AI (Token Factory, OpenAI-compatible /v2)
+# Numeric limits, prices and policy flags appear only with a provider `source` and `verifiedAt`; everything else is learned at runtime from headers, probes and 429s.
+id: sarvam
+displayName: Sarvam AI (Token Factory)
+baseUrl: https://api.sarvam.ai/v2
+apiStyle: openai
+auth:
+  type: header
+  header: api-subscription-key
+  description: "api-subscription-key: <key> (Authorization: Bearer is also accepted on chat); a bad key answers 403, an empty balance 402"
+freeTier: trial
+# Prepaid credits: spend them last and, through hints, on the cheapest models.
+defaultPriority: -6
+limits:
+  note: Prepaid credits; prices are listed in INR by GET /v2/models (not converted, so suprov does not guess USD costs).
+limitScope: key
+modelHints:
+  - match: "*"
+    capabilities: { chat: true, tools: true }
+  - match: "*flash*"
+    tags: [text-in, text-out, streaming, system-prompt, tools, cheap, fast]
+    qualityTier: 1
+  - match: sarvam-105b*
+    tags: [text-in, text-out, streaming, system-prompt, tools, reasoning, cheap]
+    qualityTier: 2
+  - match: embeddinggemma*
+    capabilities: { embeddings: true }
+    tags: [text-in, embedding-out, cheap]
+  - match: clef
+    capabilities: {}
+    tags: [text-in]
+  - match: sarvam-prism
+    capabilities: {}
+    tags: [text-in]
+probe:
+  type: models-list
+  endpoint: https://api.sarvam.ai/v2/models
+  # Sarvam publishes no balance or usage API (credits are an organisation balance on the dashboard only, checked
+  # 2026-12-20: docs.sarvam.ai/api/platform/billing); an empty balance answers 402 insufficient_quota_error, which
+  # suspends the key until a probe or call succeeds. Free traffic uses it only through routing.freeUse.
+  note: https://docs.sarvam.ai/api/getting-started/pricing
+policy:
+  trainsOnFreeData: unknown
+  cardRequired: unknown
+  commercialUseAllowedOnFree: unknown
+status: partial
+signupUrl: https://dashboard.sarvam.ai/
+keysUrl: https://dashboard.sarvam.ai/
+notes: The /v2 OpenAI-compatible Chat Completions serve every Token Factory model (sarvam-105b, DeepSeek/GLM flash, Gemma, Qwen); provisioned models (deepseekv4-pro, kimi-k3.1-pro) need a provisioned plan and answer errors otherwise. Decision models (clef, sarvam-prism) are listed but are not chat models.

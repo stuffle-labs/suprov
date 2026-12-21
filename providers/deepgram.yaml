@@ -1,0 +1,51 @@
+# Deepgram (STT/TTS)
+# Numeric limits, prices and policy flags appear only with a provider `source` and `verifiedAt`; everything else is learned at runtime from headers, probes and 429s.
+id: deepgram
+displayName: Deepgram (STT/TTS)
+baseUrl: https://api.deepgram.com/v1
+apiStyle: deepgram
+auth:
+  type: header
+  header: Authorization
+  scheme: Token
+  description: "Authorization: Token <key> (native; NOT OpenAI-compatible)"
+  extraFields:
+    - name: projectId
+      label: Project id
+      description: Deepgram project id for the balance probe (optional; the key's first project is used when empty)
+      required: false
+      pattern: ^[0-9a-f-]{36}$
+      patternHint: a project UUID
+      example: 9b0c1d2e-3f40-4a5b-8c6d-7e8f90a1b2c3
+freeTier: trial
+limits:
+  note: No verified figures published; the capacity engine learns limits at runtime from response headers, probes and 429s.
+limitScope: key
+probe:
+  type: credits-api
+  endpoint: https://api.deepgram.com/v1/projects/{projectId}/balances
+  parser: deepgram-balances
+  # Without a projectId field the key's first project is used.
+  lookup:
+    field: projectId
+    endpoint: https://api.deepgram.com/v1/projects
+    path: projects.0.project_id
+  note: https://developers.deepgram.com/reference/manage/billing/list
+policy:
+  trainsOnFreeData: unknown
+  cardRequired: unknown
+  commercialUseAllowedOnFree: unknown
+status: unverified
+signupUrl: https://console.deepgram.com/signup
+keysUrl: https://console.deepgram.com/
+notes: "Native REST: POST /v1/listen (raw audio), POST /v1/speak."
+modelHints:
+  - match: nova-3
+    tags:
+      - audio-in
+      - transcription
+    pricing:
+      unit: second
+      perSecond: 0.00008
+    source: https://deepgram.com/pricing
+    verifiedAt: 2026-12-14

@@ -1,0 +1,47 @@
+# AWS Bedrock (BYO key)
+# Numeric limits, prices and policy flags appear only with a provider `source` and `verifiedAt`; everything else is learned at runtime from headers, probes and 429s.
+id: aws-bedrock
+displayName: AWS Bedrock (BYO key)
+baseUrl: https://bedrock-runtime.{region}.amazonaws.com
+apiStyle: bedrock
+auth:
+  type: header
+  header: authorization
+  extraFields:
+    - name: region
+      label: AWS region
+      description: AWS region, e.g. us-east-1
+      required: true
+      pattern: ^[a-z]{2}(-[a-z]{2,12}){1,2}-[0-9]$
+      patternHint: an AWS region such as us-east-1
+      example: us-east-1
+    - name: accessKeyId
+      label: Access key id
+      description: IAM access key id (the secret is the secret access key)
+      required: true
+      pattern: ^(AKIA|ASIA)[A-Z0-9]{16}$
+      patternHint: 20 characters starting AKIA or ASIA
+    - name: sessionToken
+      label: Session token
+      description: Optional STS session token
+      required: false
+  description: AWS SigV4 (access key id + secret access key); Converse / ConverseStream API
+freeTier: trial
+limits:
+  note: No verified figures published; the capacity engine learns limits at runtime from response headers, probes and 429s.
+limitScope: key
+protocol:
+  auth: aws-sigv4
+  authOptions:
+    service: bedrock
+  stream: bedrock-eventstream
+probe:
+  type: ledger
+  note: CloudWatch/Cost Explorer (no key-level credits API)
+policy:
+  trainsOnFreeData: unknown
+  cardRequired: unknown
+  commercialUseAllowedOnFree: unknown
+status: unverified
+signupUrl: https://aws.amazon.com/free/
+keysUrl: https://console.aws.amazon.com/bedrock/

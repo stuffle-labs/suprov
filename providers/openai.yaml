@@ -1,0 +1,44 @@
+# OpenAI
+# Numeric limits, prices and policy flags appear only with a provider `source` and `verifiedAt`; everything else is learned at runtime from headers, probes and 429s.
+id: openai
+displayName: OpenAI
+baseUrl: https://api.openai.com/v1
+apiStyle: openai
+auth:
+  type: bearer
+  description: "Authorization: Bearer"
+freeTier: none
+limits:
+  note: No verified figures published; the capacity engine learns limits at runtime from response headers, probes and 429s.
+limitScope: key
+probe:
+  type: headers
+  endpoint: https://api.openai.com/v1/models
+  headers:
+    - x-ratelimit-limit-requests
+    - x-ratelimit-remaining-requests
+    - x-ratelimit-limit-tokens
+    - x-ratelimit-remaining-tokens
+    - x-ratelimit-reset-requests
+    - x-ratelimit-reset-tokens
+policy:
+  trainsOnFreeData: false
+  cardRequired: unknown
+  commercialUseAllowedOnFree: unknown
+  source: https://openai.com/enterprise-privacy/
+  verifiedAt: 2026-12-14
+status: partial
+signupUrl: https://platform.openai.com/signup
+keysUrl: https://platform.openai.com/api-keys
+notes: API data is not used for training by default.
+modelHints:
+  - match: gpt-image-1
+    tags:
+      - text-in
+      - image-in
+      - image-out
+      - image-edit
+      - img2img
+      - inpainting
+    source: https://platform.openai.com/docs/api-reference/images/createEdit
+    verifiedAt: 2026-12-14

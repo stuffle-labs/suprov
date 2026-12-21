@@ -1,0 +1,30 @@
+# ComfyUI
+# Numeric limits, prices and policy flags appear only with a provider `source` and `verifiedAt`; everything else is learned at runtime from headers, probes and 429s.
+id: comfyui
+displayName: ComfyUI
+baseUrl: http://127.0.0.1:8188
+apiStyle: comfyui
+auth:
+  type: none
+  description: No auth by default. Point a key's baseUrl at a LAN instance (e.g. http://192.168.1.20:8188).
+freeTier: self-host
+limits:
+  concurrency: 1
+  note: One prompt worker executes prompts sequentially; capacity is the GET /queue depth.
+  source: https://github.com/comfyanonymous/ComfyUI/blob/master/main.py
+  verifiedAt: 2026-12-14
+limitScope: key
+local:
+  defaultPort: 8188
+probe:
+  type: queue
+  note: GET /queue (running + pending prompts)
+policy:
+  trainsOnFreeData: false
+  cardRequired: false
+  commercialUseAllowedOnFree: true
+  source: https://github.com/comfyanonymous/ComfyUI/blob/master/LICENSE
+  verifiedAt: 2026-12-14
+status: experimental
+signupUrl: https://github.com/comfyanonymous/ComfyUI
+notes: Workflow JSON can invoke custom nodes that execute code; callers may only run configured templates unless gate.allowCustomWorkflows is set.

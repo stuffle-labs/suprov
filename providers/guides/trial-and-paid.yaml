@@ -1,0 +1,287 @@
+# Key-procurement guides: one-time trial credit and paid / bring-your-own keys.
+# Schema: packages/core/src/catalogue/key-guides.ts. No URLs in text (links come from the provider file).
+guides:
+  - id: deepinfra
+    goals: [free-chat, cheap-paid, images, speech]
+    minutes: 3
+    steps:
+      - Sign in, open the API keys page and press "New API Key"; copy it.
+    leastPrivilege:
+      - Set a spending limit under billing so a leaked key cannot run up charges.
+
+  - id: fireworks-ai
+    goals: [free-chat, cheap-paid, images]
+    minutes: 3
+    steps:
+      - Sign in, open Settings → API keys and press "Create API key"; copy it.
+
+  - id: hyperbolic
+    goals: [free-chat, cheap-paid, images]
+    minutes: 3
+    steps:
+      - Sign in, open Settings and copy the API key shown there.
+
+  - id: inference-net
+    goals: [free-chat, cheap-paid]
+    minutes: 3
+    steps:
+      - Sign in, open the dashboard's API keys page and create a key; copy it.
+
+  - id: nebius-ai-studio
+    goals: [free-chat, cheap-paid, images]
+    minutes: 3
+    steps:
+      - Sign in, open Settings → API keys and press "Create API key"; copy it.
+
+  - id: novita-ai
+    goals: [free-chat, cheap-paid, images]
+    minutes: 3
+    steps:
+      - Sign in, open Key management and press "Add new key"; copy it.
+
+  - id: upstage
+    goals: [free-chat]
+    minutes: 3
+    steps:
+      - Sign in, open API keys and create a key; copy it.
+
+  - id: ai21
+    goals: [free-chat]
+    minutes: 3
+    steps:
+      - Sign in, open Account → API key and copy (or create) the key.
+
+  - id: minimax
+    goals: [free-chat, cheap-paid, speech, video]
+    minutes: 4
+    steps:
+      - Sign in, open User center → Interface key and create a key; copy it.
+
+  - id: alibaba-dashscope
+    goals: [free-chat, cheap-paid, images]
+    minutes: 10
+    signup: Use the international Alibaba Cloud site; identity verification (KYC) may be required.
+    steps:
+      - Activate Model Studio, open the API key page and create a key; copy it.
+    leastPrivilege:
+      - Prefer a RAM user with only Model Studio permissions over your root account's key.
+
+  - id: jina-ai
+    goals: [free-chat]
+    minutes: 2
+    steps:
+      - Open the API dashboard; a free key is shown even before sign-up. Sign in so it persists, then copy it.
+    freeTerms: A one-time free token allowance for embeddings, rerank and reader models.
+
+  - id: deepgram
+    goals: [speech]
+    minutes: 4
+    signup: Sign in with Google, GitHub or email.
+    steps:
+      - Open the console, pick your project, go to API Keys and press "Create a New API Key".
+      - Choose the Member role (not Admin or Owner), set an expiry if you like, and copy the key.
+      - Optionally copy the project id (field below) so the balance probe reads the right project.
+    leastPrivilege:
+      - Role Member is enough for transcription and text-to-speech; it cannot manage keys or billing.
+    fields:
+      - name: projectId
+        where: Console → the project switcher → Settings; the project id is shown under the project name.
+    freeTerms: One-time sign-up credit; the balance is read from the project's balances API.
+
+  - id: assemblyai
+    goals: [speech]
+    minutes: 2
+    steps:
+      - Sign in; the dashboard shows your API key. Copy it.
+
+  - id: xai
+    goals: [cheap-paid, images]
+    minutes: 4
+    steps:
+      - Sign in to the console, open API Keys and press "Create API key".
+      - Restrict endpoints to chat/completions and models (and images if you need them); copy the key.
+    leastPrivilege:
+      - Use the endpoint and model restrictions offered when creating the key.
+    card: Credits usually need a payment method.
+
+  - id: replicate
+    goals: [images, video, cheap-paid]
+    minutes: 3
+    steps:
+      - Sign in with GitHub, open API tokens and create a token; copy it (it starts with r8_).
+    card: Most models need billing set up.
+
+  - id: fal
+    goals: [images, video]
+    minutes: 3
+    steps:
+      - Sign in, open the keys page and press "Add key".
+      - Pick the API scope (not ADMIN); copy the key once, including the part after the colon.
+    leastPrivilege:
+      - Scope API runs models only. The balance probe needs billing read access; a READONLY preset key covers it, ADMIN is never needed.
+    card: Credits need a payment method; promotional credit may be granted without one.
+
+  - id: scaleway-generative-apis
+    goals: [cheap-paid]
+    minutes: 6
+    steps:
+      - Open IAM → API keys and generate a key for an application (not your user) with the GenerativeApisFullAccess policy only.
+      - Copy the secret key.
+    leastPrivilege:
+      - Create an IAM application with only the Generative APIs permission set and generate the key for it.
+    card: The account needs a payment method.
+
+  - id: sarvam
+    goals: [cheap-paid, speech]
+    minutes: 3
+    signup: Sign in on the dashboard with Google or email.
+    steps:
+      - Open the dashboard's API keys section and create a subscription key; copy it.
+    freeTerms: Sign-up credit, then prepaid credit. There is no balance API; an empty balance answers 402.
+
+  - id: deepseek
+    goals: [cheap-paid]
+    minutes: 3
+    steps:
+      - Sign in, top up a small prepaid balance, open API keys and press "Create new API key"; copy it.
+    leastPrivilege:
+      - Keys have no scopes; create one per app. The balance is prepaid, so it caps exposure.
+    training: China-hosted; read the privacy terms before sending private data.
+
+  - id: huggingface-inference-providers
+    goals: [cheap-paid, images]
+    minutes: 3
+    steps:
+      - Open Access Tokens and press "Create new token".
+      - Choose "Fine-grained" and tick only "Make calls to Inference Providers"; copy the token (it starts with hf_).
+    leastPrivilege:
+      - A fine-grained token with only the Inference Providers permission cannot read or write your repos.
+    freeTerms: Free accounts get no recurring credit; PRO includes a small monthly credit.
+
+  - id: openai
+    goals: [cheap-paid, images, speech]
+    minutes: 4
+    steps:
+      - Open API keys and press "Create new secret key"; pick the project.
+      - Set Permissions to "Restricted" and grant Model capabilities → Write and Models → Read; leave the rest None.
+      - Copy the key once.
+    leastPrivilege:
+      - Restricted key with only model capabilities; set a monthly budget on the project.
+    training: OpenAI states API data is not used for training by default.
+    card: Paid only.
+
+  - id: anthropic
+    goals: [cheap-paid]
+    minutes: 3
+    steps:
+      - Open API keys, press "Create Key", pick a workspace (e.g. a dedicated "suprov" one) and copy the key.
+    leastPrivilege:
+      - Put the key in its own workspace with a spend limit.
+    training: Anthropic states API data is not used for training by default.
+    card: Paid only.
+
+  - id: together-ai
+    goals: [cheap-paid, images]
+    minutes: 3
+    steps:
+      - Open Settings → API keys and copy or create a key.
+
+  - id: perplexity
+    goals: [cheap-paid]
+    minutes: 3
+    steps:
+      - Open Settings → API, add credit, and generate a key; copy it.
+    card: Paid only.
+
+  - id: moonshot
+    goals: [cheap-paid]
+    minutes: 3
+    steps:
+      - Open the console's API keys page and create a key; copy it.
+
+  - id: featherless-ai
+    goals: [cheap-paid]
+    minutes: 3
+    steps:
+      - Open Account → API keys and create a key; copy it.
+    card: Subscription plan.
+
+  - id: chutes
+    goals: [cheap-paid]
+    minutes: 3
+    steps:
+      - Open Account → Access and create an API key; copy it.
+
+  - id: aws-bedrock
+    goals: [cheap-paid]
+    minutes: 25
+    signup: Needs an AWS account, model-access requests in the Bedrock console, and an IAM user or role.
+    steps:
+      - In Bedrock → Model access, request the models you need in your region.
+      - In IAM create a user (or use a role) with a policy allowing only bedrock:InvokeModel, bedrock:InvokeModelWithResponseStream and bedrock:ListFoundationModels.
+      - Create an access key for it; paste the secret access key and enter the access key id below.
+    leastPrivilege:
+      - Restrict the policy's Resource to the model ARNs you use. Never use root credentials. Prefer short-lived STS credentials (session token field).
+    fields:
+      - name: region
+        where: The region where you enabled model access.
+      - name: accessKeyId
+        where: IAM → Users → your user → Security credentials → Access keys.
+      - name: sessionToken
+        where: Only for temporary STS credentials (aws sts get-session-token); leave empty for a long-lived key.
+    secretHint: The secret access key (40 characters), not the access key id.
+
+  - id: azure-openai
+    goals: [cheap-paid, images]
+    minutes: 20
+    signup: Needs an Azure subscription and an Azure OpenAI / AI Foundry resource with deployed models.
+    steps:
+      - Create an Azure OpenAI (or AI Foundry) resource and deploy the models you need.
+      - Open the resource → Keys and Endpoint and copy KEY 1.
+      - Enter the resource name (and the Foundry project if you use one).
+    leastPrivilege:
+      - Keys grant full data-plane access to that resource; use a dedicated resource with only the deployments suprov should call.
+    fields:
+      - name: resource
+        where: The resource name, i.e. the part before ".openai.azure.com" in the endpoint.
+      - name: project
+        where: AI Foundry portal → your project → Overview (only if you use a Foundry project).
+      - name: apiVersion
+        where: Only for legacy deployment-scoped URLs; leave empty.
+    training: Azure states prompts are not used to train models.
+
+  - id: vertex-ai
+    goals: [cheap-paid, images]
+    minutes: 20
+    signup: Needs a Google Cloud project with billing (new accounts get trial credit) and the Vertex AI API enabled.
+    steps:
+      - Enable the Vertex AI API in your project.
+      - In IAM → Service accounts create one with only the "Vertex AI User" role.
+      - Create a JSON key for it and save the file locally; the wizard reads it from that path (it is never echoed).
+      - Enter the project id and region.
+    leastPrivilege:
+      - Role Vertex AI User only, on that one project. Delete the downloaded JSON file once suprov has stored it.
+    fields:
+      - name: project
+        where: Cloud console project picker → Project ID (not the name or number).
+      - name: region
+        where: The region you want to call, e.g. us-central1.
+    secretInput: file
+    secretHint: Path to the service-account JSON key file.
+    training: Google states Vertex AI does not use customer data to train models.
+
+  - id: vertex-ai-apikey
+    goals: [cheap-paid]
+    minutes: 6
+    signup: Vertex AI express mode works with a Google account; trial credit applies.
+    steps:
+      - Open express mode (or APIs & Services → Credentials) and create an API key bound to a service account.
+      - Restrict the key to the Vertex AI API.
+      - Enter the project id; location defaults to global.
+    leastPrivilege:
+      - Restrict the key to the Vertex AI API under "API restrictions".
+    fields:
+      - name: project
+        where: Cloud console project picker → Project ID.
+      - name: location
+        where: Leave as global unless you need a regional endpoint.

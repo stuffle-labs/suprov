@@ -1,0 +1,92 @@
+# Azure OpenAI / Azure AI Foundry (BYO key)
+# Numeric limits, prices and policy flags appear only with a provider `source` and `verifiedAt`; everything else is learned at runtime from headers, probes and 429s.
+id: azure-openai
+displayName: Azure OpenAI / Azure AI Foundry (BYO key)
+baseUrl: https://{resource}.openai.azure.com/openai/v1
+apiStyle: azure-openai
+# Discovery is tiered (foundry-deployments): with a `project` field, the Foundry project's deployments
+# (chat-capable only); else the data-plane deployments; else the /models listing, which is the whole Foundry
+# catalogue (hundreds of models, not what this resource has deployed), so the key then needs its `models` field.
+listing: catalogue
+# Claude deployments on Foundry answer the Anthropic Messages API (x-api-key), not /openai/v1/chat/completions.
+modelRoutes:
+  - match: claude-*
+    apiStyle: anthropic
+    quirks:
+      urls:
+        chat: "{base-2}/anthropic/v1/messages"
+    protocol:
+      auth: header
+      authOptions:
+        header: x-api-key
+auth:
+  type: header
+  header: api-key
+  extraFields:
+    - name: resource
+      label: Resource name
+      description: Azure OpenAI resource name (the {resource} in https://{resource}.openai.azure.com)
+      required: true
+      pattern: ^[a-zA-Z0-9][a-zA-Z0-9-]{1,62}$
+      patternHint: the resource name before .openai.azure.com
+      example: my-openai-resource
+    - name: project
+      label: Foundry project
+      description: Optional Azure AI Foundry project name; when set, the project's chat deployments are discovered
+      required: false
+      pattern: ^[a-zA-Z0-9][a-zA-Z0-9_-]{0,63}$
+      patternHint: a Foundry project name
+      example: my-project
+    - name: apiVersion
+      label: API version
+      description: Optional legacy api-version; when set, deployment-scoped URLs are used
+      required: false
+      pattern: ^[0-9]{4}-[0-9]{2}-[0-9]{2}(-preview)?$
+      patternHint: a date version such as 2024-10-21
+      example: 2024-10-21
+  description: "api-key: <key> header (x-api-key for Claude deployments); deployment name used as model; legacy needs ?api-version="
+freeTier: trial
+limits:
+  note: No verified figures published; the capacity engine learns limits at runtime from response headers, probes and 429s.
+limitScope: key
+# Global Standard, short-context list prices (Azure Retail Prices API, region eastus, USD per 1M tokens) for the
+# common GPT-6 deployments; without a price, suprov counts a paid call as the whole daily spend budget.
+modelHints:
+  - match: gpt-6-luna
+    capabilities: { chat: true, tools: true, vision: true, reasoning: true }
+    pricing: { unit: token, inputPerM: 0.1, outputPerM: 0.5 }
+    source: https://prices.azure.com/api/retail/prices?$filter=contains(meterName,'6-luna ShortCo')
+    verifiedAt: 2026-12-21
+  - match: gpt-6.1-sol
+    capabilities: { chat: true, tools: true, vision: true, reasoning: true }
+    pricing: { unit: token, inputPerM: 2.0, outputPerM: 10.0 }
+    source: https://prices.azure.com/api/retail/prices?$filter=contains(meterName,'6.1-sol ShortCo')
+    verifiedAt: 2026-12-21
+  - match: gpt-6-astra
+    capabilities: { chat: true, tools: true, vision: true, reasoning: true }
+    pricing: { unit: token, inputPerM: 10.0, outputPerM: 50.0 }
+    source: https://prices.azure.com/api/retail/prices?$filter=contains(meterName,'6-astra ShortCo')
+    verifiedAt: 2026-12-21
+  - match: text-embedding-3-small
+    pricing: { unit: token, inputPerM: 0.02, outputPerM: 0 }
+    source: https://prices.azure.com/api/retail/prices?$filter=contains(meterName,'embedding-3-small')
+    verifiedAt: 2026-12-21
+  # No Claude hints or prices here on purpose: Claude on Foundry is not covered by the Azure startup credits, so it
+  # stays off through the policy model gate (providers.modelGates.azure-openai, allowlist of GPT deployments).
+probe:
+  type: headers
+  headers:
+    - x-ratelimit-remaining-requests
+    - x-ratelimit-remaining-tokens
+    - retry-after-ms
+  note: response headers
+policy:
+  trainsOnFreeData: false
+  cardRequired: unknown
+  commercialUseAllowedOnFree: unknown
+  source: https://learn.microsoft.com/en-us/legal/cognitive-services/openai/data-privacy
+  verifiedAt: 2026-12-14
+status: unverified
+signupUrl: https://azure.microsoft.com/free/
+keysUrl: https://portal.azure.com/
+notes: Enterprise BYO-key endpoint.

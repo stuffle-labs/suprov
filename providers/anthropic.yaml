@@ -1,0 +1,35 @@
+# Anthropic
+# Numeric limits, prices and policy flags appear only with a provider `source` and `verifiedAt`; everything else is learned at runtime from headers, probes and 429s.
+id: anthropic
+displayName: Anthropic
+baseUrl: https://api.anthropic.com/v1
+apiStyle: anthropic
+auth:
+  type: header
+  header: x-api-key
+  staticHeaders:
+    anthropic-version: 2023-06-01
+  description: "x-api-key header + anthropic-version: 2023-06-01"
+freeTier: none
+limits:
+  note: No verified figures published; the capacity engine learns limits at runtime from response headers, probes and 429s.
+limitScope: key
+probe:
+  type: headers
+  endpoint: https://api.anthropic.com/v1/models
+  headers:
+    - anthropic-ratelimit-requests-remaining
+    - anthropic-ratelimit-input-tokens-remaining
+    - anthropic-ratelimit-output-tokens-remaining
+    - anthropic-ratelimit-requests-reset
+    - retry-after
+policy:
+  trainsOnFreeData: false
+  cardRequired: unknown
+  commercialUseAllowedOnFree: unknown
+  source: https://privacy.anthropic.com/en/articles/7996868-is-my-data-used-for-model-training
+  verifiedAt: 2026-12-14
+status: partial
+signupUrl: https://console.anthropic.com/
+keysUrl: https://console.anthropic.com/settings/keys
+notes: OpenAI-compatible endpoint exists at /v1/chat/completions (beta).

@@ -1,0 +1,24 @@
+# Moonshot AI (Kimi)
+# Numeric limits, prices and policy flags appear only with a provider `source` and `verifiedAt`; everything else is learned at runtime from headers, probes and 429s.
+id: moonshot
+displayName: Moonshot AI (Kimi)
+baseUrl: https://api.moonshot.ai/v1
+apiStyle: openai
+auth:
+  type: bearer
+  description: "Authorization: Bearer"
+freeTier: none
+limits:
+  note: No verified figures published; the capacity engine learns limits at runtime from response headers, probes and 429s.
+limitScope: key
+probe:
+  type: credits-api
+  endpoint: https://api.moonshot.ai/v1/users/me/balance
+  parser: moonshot-balance
+policy:
+  trainsOnFreeData: unknown
+  cardRequired: unknown
+  commercialUseAllowedOnFree: unknown
+status: unverified
+signupUrl: https://platform.moonshot.ai/
+keysUrl: https://platform.moonshot.ai/console/api-keys

@@ -1,0 +1,32 @@
+# AxForge
+# Numeric limits, prices and policy flags appear only with a provider `source` and `verifiedAt`; everything else is learned at runtime from headers, probes and 429s.
+id: axforge
+displayName: AxForge
+baseUrl: https://api.axforge.ai/v1
+apiStyle: openai
+auth:
+  type: bearer
+  description: "Authorization: Bearer"
+freeTier: monthly
+limits:
+  monthlyTokens: 3000000
+  monthlyWindow: rolling-30d
+  note: 3M free serverless tokens every 30 days after a card check (nothing charged).
+  source: https://axforge.ai/pricing/
+  verifiedAt: 2026-12-14
+limitScope: key
+probe:
+  type: ledger
+  note: none known (dashboard only)
+policy:
+  trainsOnFreeData: false
+  cardRequired: true
+  commercialUseAllowedOnFree: unknown
+  source:
+    - https://axforge.ai/
+    - https://axforge.ai/pricing/
+  verifiedAt: 2026-12-14
+status: verified
+signupUrl: https://axforge.ai/
+keysUrl: https://axforge.ai/
+notes: EU hosted (Stockholm, Málaga). Nothing sent is kept or trained on.

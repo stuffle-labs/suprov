@@ -1,0 +1,42 @@
+# IBM watsonx.ai
+# Numeric limits, prices and policy flags appear only with a provider `source` and `verifiedAt`; everything else is learned at runtime from headers, probes and 429s.
+id: ibm-watsonx
+displayName: IBM watsonx.ai
+baseUrl: https://{region}.ml.cloud.ibm.com/ml/v1
+apiStyle: watsonx
+auth:
+  type: bearer
+  extraFields:
+    - name: region
+      label: Region
+      description: watsonx region, e.g. us-south
+      required: true
+      pattern: ^[a-z]{2}-[a-z]+$
+      patternHint: a region such as us-south or eu-de
+      example: us-south
+    - name: projectId
+      label: Project id
+      description: watsonx project id
+      required: true
+      pattern: ^[0-9a-f-]{36}$
+      patternHint: a project UUID
+      example: 9b0c1d2e-3f40-4a5b-8c6d-7e8f90a1b2c3
+  description: IBM Cloud API key, exchanged for a cached IAM bearer token; projectId required
+freeTier: monthly
+limits:
+  monthlyTokens: 300000
+  note: Free plan token allowance per month.
+  source: https://www.ibm.com/products/watsonx-ai/pricing
+  verifiedAt: 2026-12-14
+limitScope: key
+probe:
+  type: ledger
+  note: none
+policy:
+  trainsOnFreeData: unknown
+  cardRequired: unknown
+  commercialUseAllowedOnFree: unknown
+status: unverified
+signupUrl: https://dataplatform.cloud.ibm.com/registration/stepone
+keysUrl: https://cloud.ibm.com/iam/apikeys
+notes: watsonx /ml/v1/text/chat with version query and project_id.

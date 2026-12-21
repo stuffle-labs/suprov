@@ -1,0 +1,48 @@
+# Google Vertex AI (BYO / enterprise)
+# Numeric limits, prices and policy flags appear only with a provider `source` and `verifiedAt`; everything else is learned at runtime from headers, probes and 429s.
+id: vertex-ai
+displayName: Google Vertex AI (BYO / enterprise)
+baseUrl: https://{region}-aiplatform.googleapis.com/v1/projects/{project}/locations/{region}
+apiStyle: vertex
+auth:
+  type: bearer
+  extraFields:
+    - name: project
+      label: GCP project id
+      description: GCP project id
+      required: true
+      pattern: ^[a-z][a-z0-9-]{4,28}[a-z0-9]$
+      patternHint: "a GCP project id: 6–30 lowercase letters, digits or hyphens"
+      example: my-project-123
+    - name: region
+      label: Region
+      description: GCP region, e.g. us-central1
+      required: true
+      pattern: ^[a-z]+-[a-z]+[0-9]+$
+      patternHint: a region such as us-central1
+      example: us-central1
+  description: Secret = service-account JSON (exchanged for a cached OAuth token); project + region fields required
+freeTier: trial
+limits:
+  note: No verified figures published; the capacity engine learns limits at runtime from response headers, probes and 429s.
+limitScope: key
+protocol:
+  auth: google-service-account
+probe:
+  type: ledger
+  note: Cloud Billing / quotas console
+policy:
+  trainsOnFreeData: false
+  cardRequired: unknown
+  commercialUseAllowedOnFree: unknown
+  source: https://cloud.google.com/vertex-ai/generative-ai/docs/data-governance
+  verifiedAt: 2026-12-14
+status: unverified
+signupUrl: https://cloud.google.com/vertex-ai
+keysUrl: https://console.cloud.google.com/apis/credentials
+family:
+  id: google
+  label: Google Gemini
+  surface: Vertex AI (service account)
+  summary: "A service-account JSON key for a Google Cloud project. For teams that already use GCP IAM; needs the project id and a region."
+  order: 2

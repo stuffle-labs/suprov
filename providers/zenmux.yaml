@@ -1,0 +1,36 @@
+# ZenMux (OpenAI-compatible aggregator)
+# Numeric limits, prices and policy flags appear only with a provider `source` and `verifiedAt`; everything else is learned at runtime from headers, probes and 429s.
+id: zenmux
+displayName: ZenMux
+baseUrl: https://zenmux.ai/api/v1
+apiStyle: openai
+auth:
+  type: bearer
+  description: "Authorization: Bearer <ZenMux API key> (Pay As You Go key; Builder Plan keys are not for production use)"
+# Pay-as-you-go credits; a few models are listed at $0 (ids ending in -free), which free traffic may use.
+freeTier: daily
+freeModels: hinted
+defaultPriority: -3
+limits:
+  note: Pay As You Go has no rate limits per ZenMux; free models are capacity-limited, learned at runtime from 429s.
+limitScope: model
+modelHints:
+  - match: "*-free"
+    free: true
+    tags: [text-in, text-out, streaming, system-prompt, cheap, fast]
+    qualityTier: 1
+    source: https://zenmux.ai/models
+    verifiedAt: 2026-12-20
+probe:
+  # The balance API (GET /api/v1/management/payg/balance, parser zenmux-payg-balance) accepts only a Management API
+  # key, not the inference key, so availability comes from the ledger and 429/402 responses.
+  type: ledger
+  note: https://zenmux.ai/docs/api/platform/payg-balance.html
+policy:
+  trainsOnFreeData: unknown
+  cardRequired: unknown
+  commercialUseAllowedOnFree: unknown
+status: partial
+signupUrl: https://zenmux.ai/login
+keysUrl: https://zenmux.ai/platform/pay-as-you-go
+notes: Unified OpenAI, Anthropic (/api/anthropic) and Vertex (/api/vertex-ai) protocols over 200+ models; model ids are provider/model slugs.

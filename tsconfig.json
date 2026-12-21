@@ -1,0 +1,9 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "rootDir": ".",
+    "paths": { "@suprov/core": ["./packages/core/src/index.ts"] }
+  },
+  "include": ["packages/core/src", "packages/core/test", "packages/cli/src", "packages/cli/test", "vitest.config.ts"]
+}

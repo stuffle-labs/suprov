@@ -1,0 +1,25 @@
+# Jina AI (embeddings/rerank/reader)
+# Numeric limits, prices and policy flags appear only with a provider `source` and `verifiedAt`; everything else is learned at runtime from headers, probes and 429s.
+id: jina-ai
+displayName: Jina AI (embeddings/rerank/reader)
+baseUrl: https://api.jina.ai/v1
+apiStyle: openai
+auth:
+  type: bearer
+  description: "Authorization: Bearer jina_..."
+freeTier: trial
+limits:
+  note: No verified figures published; the capacity engine learns limits at runtime from response headers, probes and 429s.
+limitScope: key
+probe:
+  type: headers
+  headers:
+    - x-ratelimit-limit
+    - x-ratelimit-remaining
+policy:
+  trainsOnFreeData: unknown
+  cardRequired: unknown
+  commercialUseAllowedOnFree: unknown
+status: unverified
+signupUrl: https://jina.ai/
+keysUrl: https://jina.ai/api-dashboard

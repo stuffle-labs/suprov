@@ -1,0 +1,60 @@
+# gitleaks config for suprov (internal repo and the public export).
+title = "suprov"
+
+[extend]
+useDefault = true
+
+# Provider key shapes the default rules miss or under-match.
+[[rules]]
+id = "openrouter-api-key"
+description = "OpenRouter API key"
+regex = '''\bsk-or-v1-[a-f0-9]{48,}\b'''
+keywords = ["sk-or-v1-"]
+
+[[rules]]
+id = "groq-api-key"
+description = "Groq API key"
+regex = '''\bgsk_[A-Za-z0-9]{40,}\b'''
+keywords = ["gsk_"]
+
+[[rules]]
+id = "nvidia-nim-api-key"
+description = "NVIDIA NIM API key"
+regex = '''\bnvapi-[A-Za-z0-9_-]{40,}\b'''
+keywords = ["nvapi-"]
+
+[[rules]]
+id = "admin-service-key"
+description = "Read-only admin service key (smc_ prefix)"
+regex = '''\bsmc_[a-z][a-z0-9-]{0,39}_[A-Za-z0-9_-]{40,}\b'''
+keywords = ["smc_"]
+
+[[rules]]
+id = "settings-pull-key"
+description = "Settings pull key (scp_ prefix)"
+regex = '''\bscp_[A-Za-z0-9_-]{24,}\b'''
+keywords = ["scp_"]
+
+[[rules]]
+id = "suprov-local-token"
+description = "suprov local access token"
+regex = '''\bspv_[A-Za-z0-9_-]{32,}\b'''
+keywords = ["spv_"]
+
+[allowlist]
+description = "Test fixtures with obviously fake values"
+paths = [
+  '''(^|/)node_modules/''',
+  '''(^|/)dist/''',
+  '''(^|/)package-lock\.json$''',
+  '''(^|/)vendor/.*\.tgz$''',
+]
+# Fixture values used by tests: repeated characters, "test"/"fake"/"dummy" markers.
+regexes = [
+  '''(?i)(test|fake|dummy|example|placeholder)[_-]?(token|key|secret|value)''',
+  '''smc_suprov_k{20,}''',
+  '''spv_test_token_value_\d+''',
+  # Short, human-typed spv_ fixtures in UI tests (real local tokens are 32 random base64url chars).
+  '''\bspv_[a-z]{1,12}_?\d{1,8}\b''',
+  '''\bspv_[a-f0-9]{1,16}\b''',
+]

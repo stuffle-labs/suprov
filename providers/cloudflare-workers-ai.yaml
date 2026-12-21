@@ -1,0 +1,49 @@
+# Cloudflare Workers AI
+# Numeric limits, prices and policy flags appear only with a provider `source` and `verifiedAt`; everything else is learned at runtime from headers, probes and 429s.
+id: cloudflare-workers-ai
+displayName: Cloudflare Workers AI
+baseUrl: https://api.cloudflare.com/client/v4/accounts/{accountId}/ai/v1
+apiStyle: cloudflare
+auth:
+  type: bearer
+  extraFields:
+    - name: accountId
+      label: Account id
+      description: Cloudflare account id (dashboard sidebar)
+      required: true
+      pattern: ^[0-9a-f]{32}$
+      patternHint: 32 hex characters
+      example: 0123456789abcdef0123456789abcdef
+  description: "Authorization: Bearer <API token with Workers AI perm>; account_id required in URL (native: .../ai/run/{model})"
+freeTier: daily
+limits:
+  neuronsPerDay: 10000
+  note: 10,000 neurons per day at no charge, shared across all models.
+  source: https://developers.cloudflare.com/workers-ai/platform/pricing/
+  verifiedAt: 2026-12-14
+limitScope: key
+probe:
+  type: ledger
+  note: No public per-day neuron usage API; usage is tracked in the local ledger.
+policy:
+  trainsOnFreeData: false
+  cardRequired: false
+  commercialUseAllowedOnFree: true
+  source:
+    - https://developers.cloudflare.com/workers-ai/platform/privacy/
+    - https://developers.cloudflare.com/workers-ai/platform/pricing/
+    - https://www.cloudflare.com/terms/
+  verifiedAt: 2026-12-14
+status: verified
+signupUrl: https://dash.cloudflare.com/sign-up
+keysUrl: https://dash.cloudflare.com/profile/api-tokens
+notes: Covers text, image, audio and embeddings. Cloudflare does not train on Workers AI customer content.
+modelHints:
+  - match: "@cf/lykon/dreamshaper-8-lcm"
+    tags:
+      - text-in
+      - image-out
+      - fast
+      - open-weights
+    source: https://developers.cloudflare.com/workers-ai/models/dreamshaper-8-lcm/
+    verifiedAt: 2026-12-14

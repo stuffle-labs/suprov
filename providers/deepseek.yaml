@@ -1,0 +1,25 @@
+# DeepSeek
+# Numeric limits, prices and policy flags appear only with a provider `source` and `verifiedAt`; everything else is learned at runtime from headers, probes and 429s.
+id: deepseek
+displayName: DeepSeek
+baseUrl: https://api.deepseek.com/v1
+apiStyle: openai
+auth:
+  type: bearer
+  description: "Authorization: Bearer (also Anthropic-compatible https://api.deepseek.com/anthropic)"
+freeTier: none
+limits:
+  note: No verified figures published; the capacity engine learns limits at runtime from response headers, probes and 429s.
+limitScope: key
+probe:
+  type: credits-api
+  endpoint: https://api.deepseek.com/user/balance
+  parser: deepseek-balance
+policy:
+  trainsOnFreeData: unknown
+  cardRequired: unknown
+  commercialUseAllowedOnFree: unknown
+status: partial
+signupUrl: https://platform.deepseek.com/
+keysUrl: https://platform.deepseek.com/api_keys
+notes: GET /user/balance reports the prepaid balance (api-docs.deepseek.com). China-hosted.

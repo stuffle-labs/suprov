@@ -1,0 +1,3 @@
+#!/bin/sh
+# suprov from this folder, no install or link needed: ./suprov start · ./suprov token · ./suprov init
+exec node "$(dirname "$0")/bin/suprov.mjs" "$@"

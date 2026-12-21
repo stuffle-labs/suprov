@@ -1,0 +1,14 @@
+node_modules/
+dist/
+*.tsbuildinfo
+.test-tmp/
+.smoke-home/
+coverage/
+.env
+.env.*
+*.db
+*.db-*
+*.key
+.DS_Store
+.ci-bin/
+.export/

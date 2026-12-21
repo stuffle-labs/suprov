@@ -1,0 +1,27 @@
+# Inpherio
+# Numeric limits, prices and policy flags appear only with a provider `source` and `verifiedAt`; everything else is learned at runtime from headers, probes and 429s.
+id: inpherio
+displayName: Inpherio
+baseUrl: https://inpherio.co.uk/v1
+apiStyle: openai
+auth:
+  type: bearer
+  description: "Authorization: Bearer"
+freeTier: daily
+limits:
+  rpd: 25
+  note: Per account on the free models.
+  source: https://inpherio.co.uk/free-models
+  verifiedAt: 2026-12-14
+limitScope: key
+probe:
+  type: ledger
+  note: none
+policy:
+  trainsOnFreeData: unknown
+  cardRequired: unknown
+  commercialUseAllowedOnFree: unknown
+status: verified
+signupUrl: https://inpherio.co.uk/
+keysUrl: https://inpherio.co.uk/free-models
+notes: Independent hosts run the models; requests pass a safety classifier.

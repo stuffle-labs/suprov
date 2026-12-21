@@ -1,0 +1,29 @@
+# Pollinations.AI
+# Numeric limits, prices and policy flags appear only with a provider `source` and `verifiedAt`; everything else is learned at runtime from headers, probes and 429s.
+id: pollinations
+displayName: Pollinations.AI
+baseUrl: https://text.pollinations.ai/openai
+apiStyle: openai
+auth:
+  type: bearer
+  optional: true
+  description: optional Bearer token (anonymous allowed with low rate limit); newer gen.pollinations.ai endpoint uses keys
+freeTier: daily
+limits:
+  note: No verified figures published; the capacity engine learns limits at runtime from response headers, probes and 429s.
+limitScope: key
+quirks:
+  urls:
+    chat: "{base}"
+    models: "{base-1}/models"
+probe:
+  type: models-list
+  endpoint: https://text.pollinations.ai/models
+policy:
+  trainsOnFreeData: unknown
+  cardRequired: unknown
+  commercialUseAllowedOnFree: unknown
+status: unverified
+signupUrl: https://enter.pollinations.ai/
+keysUrl: https://enter.pollinations.ai/
+notes: Keyless use of the OpenAI-compatible text endpoint works; keys from enter.pollinations.ai raise limits.

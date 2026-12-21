@@ -1,0 +1,29 @@
+# ModelScope API-Inference
+# Numeric limits, prices and policy flags appear only with a provider `source` and `verifiedAt`; everything else is learned at runtime from headers, probes and 429s.
+id: modelscope
+displayName: ModelScope API-Inference
+baseUrl: https://api-inference.modelscope.cn/v1
+apiStyle: openai
+auth:
+  type: bearer
+  description: "Authorization: Bearer (access token)"
+freeTier: daily
+limits:
+  note: No verified figures published; the capacity engine learns limits at runtime from response headers, probes and 429s.
+limitScope: model
+probe:
+  type: headers
+  endpoint: https://api-inference.modelscope.cn/v1/models
+  headers:
+    - modelscope-ratelimit-requests-limit
+    - modelscope-ratelimit-requests-remaining
+    - modelscope-ratelimit-model-requests-limit
+    - modelscope-ratelimit-model-requests-remaining
+policy:
+  trainsOnFreeData: unknown
+  cardRequired: unknown
+  commercialUseAllowedOnFree: unknown
+status: partial
+signupUrl: https://modelscope.cn/
+keysUrl: https://modelscope.cn/my/myaccesstoken
+notes: Requires Alibaba Cloud binding and real-name verification.

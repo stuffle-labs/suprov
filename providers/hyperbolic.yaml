@@ -1,0 +1,25 @@
+# Hyperbolic
+# Numeric limits, prices and policy flags appear only with a provider `source` and `verifiedAt`; everything else is learned at runtime from headers, probes and 429s.
+id: hyperbolic
+displayName: Hyperbolic
+baseUrl: https://api.hyperbolic.xyz/v1
+apiStyle: openai
+auth:
+  type: bearer
+  description: "Authorization: Bearer"
+freeTier: trial
+limits:
+  note: No verified figures published; the capacity engine learns limits at runtime from response headers, probes and 429s.
+limitScope: key
+probe:
+  # Not in Hyperbolic's public API reference: the billing page's credits endpoint (cents).
+  type: credits-api
+  endpoint: https://api.hyperbolic.xyz/billing/get_current_user_credits
+  parser: hyperbolic-credits
+policy:
+  trainsOnFreeData: unknown
+  cardRequired: unknown
+  commercialUseAllowedOnFree: unknown
+status: unverified
+signupUrl: https://app.hyperbolic.xyz/
+keysUrl: https://app.hyperbolic.xyz/settings
